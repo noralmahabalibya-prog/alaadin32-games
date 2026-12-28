@@ -1,7 +1,16 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
+  <script>
+    /* Render serves /slug without redirecting to /slug/, which would break relative asset paths. Normalize to the trailing-slash URL. */
+    (function () {
+      var p = location.pathname;
+      if (!/\/$/.test(p) && !/\/index\.html?$/i.test(p)) {
+        location.replace(p + "/" + location.search + location.hash);
+      }
+    })();
+  </script>
+    <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>تشكيلة ريال مدريد التاريخية</title>
   <meta name="description" content="اختر أفضل 11 لاعب في تاريخ ريال مدريد، اختر مدربك، واعرف قوة تشكيلتك من 100." />
