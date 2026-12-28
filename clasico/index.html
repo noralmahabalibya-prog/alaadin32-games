@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050a2a">
+<meta name="description" content="كلاسيكو الأتاري — لعبة كرة قدم تكتيكية بأسلوب ألعاب الأتاري الكلاسيكية: ريال مدريد ضد برشلونة، مراوغة وتمرير وون-تو وتسديدات خارقة وصدّات حراس.">
+<title>كلاسيكو الأتاري ⚽🎮</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">كلاسيكو الأتاري <span class="px" dir="ltr">8-BIT</span></div>
+    <button id="muteBtn" class="icon-btn" type="button" aria-label="كتم الصوت" title="كتم الصوت">🔊</button>
+  </header>
+
+  <main id="stage">
+    <!-- Start / team select -->
+    <section id="startScreen" class="screen">
+      <div class="title-box">
+        <div class="title-kicker px" dir="ltr">RETRO CLASICO</div>
+        <h1>كلاسيكو الأتاري</h1>
+        <p class="subtitle">ريال مدريد <span class="vs px" dir="ltr">VS</span> برشلونة</p>
+        <p class="hook">لعبة تكتيكية بأسلوب ألعاب الأتاري الكلاسيكية 🎮<br>توقّف اللعب عند كل مواجهة واختر: مراوغة، تمرير، ون-تو، أو تسديدة خارقة! ⚡</p>
+      </div>
+
+      <div id="followGate" class="follow-gate">
+        <div class="gate-lock">🔒</div>
+        <p class="follow-msg">لفتح اللعبة واختيار فريقك، تابع حسابنا على X أولاً 👇</p>
+        <a id="followXBtn" class="btn x-follow" href="https://x.com/intent/follow?screen_name=Alaadin32" target="_blank" rel="noopener">متابعة <bdi dir="ltr">@Alaadin32</bdi> على 𝕏</a>
+        <p id="followStatus" class="follow-status" hidden>جاري التحقق من المتابعة...</p>
+      </div>
+
+      <h2 class="select-title">اختر فريقك</h2>
+      <div id="teamsGrid" class="teams-grid locked" aria-label="اختيار الفريق">
+        <button type="button" class="team-card rma" data-team="rma">
+          <span class="crest">⚪</span>
+          <span class="tname">ريال مدريد</span>
+          <span class="tlist">مبابي ⚡ • فينيسيوس 🔥<br>بيلينغهام 💥 • فالفيردي 🦅<br>الحارس: كورتوا 🧤</span>
+          <span class="tpick">العب بريال مدريد ▶</span>
+        </button>
+        <button type="button" class="team-card bar" data-team="bar">
+          <span class="crest">🔵🔴</span>
+          <span class="tname">برشلونة</span>
+          <span class="tlist">يامال ⚡ • رافينها 🔥<br>ليفاندوفسكي 💥 • بيدري 🎯<br>الحارس: خوان غارسيا 🧤</span>
+          <span class="tpick">العب ببرشلونة ▶</span>
+        </button>
+      </div>
+
+      <div class="howto">
+        <h3>طريقة اللعب</h3>
+        <ul>
+          <li>⚽ مع الكرة: اضغط <b>أوامر</b> في أي وقت، أو انتظر حتى يقترب المدافع لتتوقف اللقطة.</li>
+          <li>🛡️ بدون كرة: عند مواجهة مدافعك للمهاجم اختر <b>انزلاق</b> (ضد المراوغة)، <b>قطع التمريرة</b> (ضد التمرير والون-تو)، أو <b>تغطية</b> (لإضعاف التسديد).</li>
+          <li>🧤 عند التسديد على مرماك: <b>إمساك</b> (أصعب لكنه يحفظ الكرة) أو <b>إبعاد بالقبضة</b> (أكثر أماناً).</li>
+          <li>🔋 المهارات الخاصة والون-تو تستهلك <b>الطاقة</b>، والطاقة تتعافى بين اللعبات.</li>
+          <li>⏱️ شوطان، وأول فريق يسجل 3 أهداف يحسم الكلاسيكو! التعادل يُحسم بركلات الترجيح.</li>
+        </ul>
+        <p class="keys">⌨️ الكيبورد: <kbd>Space</kbd> أوامر • <kbd>1</kbd>–<kbd>5</kbd> اختيار • الأسهم للتنقل</p>
+      </div>
+      <p class="best-line" id="recordLine"></p>
+    </section>
+
+    <!-- Match -->
+    <section id="matchScreen" class="screen" hidden>
+      <div id="scoreboard" class="scoreboard" dir="ltr">
+        <div class="sb-team" id="sbLeft"></div>
+        <div class="sb-mid">
+          <div class="sb-score"><span id="sbScoreL">0</span><span class="sb-dash">-</span><span id="sbScoreR">0</span></div>
+          <div class="sb-clock px" id="sbClock">00:00</div>
+          <div class="sb-half" id="sbHalf">الشوط الأول</div>
+        </div>
+        <div class="sb-team" id="sbRight"></div>
+      </div>
+
+      <div class="canvas-frame radar-frame">
+        <canvas id="radar" width="480" height="150" aria-label="خريطة الملعب"></canvas>
+      </div>
+      <div class="canvas-frame main-frame" id="mainFrame">
+        <canvas id="main" width="480" height="300" aria-label="مشهد اللعب"></canvas>
+        <div id="banner" class="banner" hidden></div>
+      </div>
+
+      <div id="gutsPanel" class="guts-panel"></div>
+
+      <div id="cmdPanel" class="cmd-panel">
+        <div id="cmdPrompt" class="cmd-prompt">المباراة جارية...</div>
+        <div id="cmdMenu" class="cmd-menu" hidden></div>
+        <button id="actionBtn" class="btn action-btn" type="button">⚡ أوامر</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Result -->
+  <section id="resultScreen" class="overlay" hidden>
+    <div id="resultCard" class="card result">
+      <div class="result-emoji" id="resEmoji">🏆</div>
+      <h2 id="resTitle">نهاية المباراة</h2>
+      <div class="res-score" dir="ltr">
+        <span id="resTeamL"></span><b id="resScoreL">0</b><span class="sb-dash">-</span><b id="resScoreR">0</b><span id="resTeamR"></span>
+      </div>
+      <p id="resPens" class="res-pens" hidden></p>
+      <p id="resLine" class="line"></p>
+      <div class="mvp" id="resMvp"></div>
+      <div class="stats" id="resStats"></div>
+      <div class="actions">
+        <button id="againBtn" class="btn primary" type="button">العب مجدداً 🔁</button>
+        <button id="switchBtn" class="btn ghost" type="button">غيّر الفريق 🔄</button>
+        <a id="shareBtn" class="btn share" href="#" target="_blank" rel="noopener">شارك نتيجتك على X 𝕏</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot">كلاسيكو الأتاري • <bdi dir="ltr">@Alaadin32</bdi></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

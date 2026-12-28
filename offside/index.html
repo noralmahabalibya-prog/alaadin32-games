@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d1e">
+<meta name="description" content="اهرب من التسلل — لعبة كروية أركيد: اكسر مصيدة التسلل وسجّل في الحارس!">
+<title>اهرب من التسلل ⚽🏃</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-item" id="lives" aria-label="المحاولات">❤️❤️❤️</div>
+    <div class="hud-item score-box"><span class="lbl">النقاط</span><span id="score">0</span></div>
+    <div class="hud-item"><span class="lbl">الأفضل</span><span id="best">0</span></div>
+    <button id="muteBtn" class="icon-btn" aria-label="كتم الصوت" title="كتم الصوت">🔊</button>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" aria-label="ملعب لعبة اهرب من التسلل"></canvas>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <section id="startScreen" class="overlay">
+      <div class="card">
+        <div class="flag-anim">🚩</div>
+        <h1>اهرب من التسلل</h1>
+        <p class="sub">اكسر مصيدة التسلل في اللحظة الصح… وسجّل في الحارس! ⚽</p>
+        <div class="howto">
+          <div><b>المرحلة 1 — كسر المصيدة:</b> اضغط مطوّلاً في أي مكان (أو <kbd>مسافة</kbd>/<kbd>↑</kbd>) للانطلاق للأمام، واترك لتبطئ وترجع خطوة للخلف. ابقَ خلف الخط الأحمر لحظة انطلاق التمريرة!</div>
+          <div><b>المرحلة 2 — واحد ضد واحد:</b> المس يسار / وسط / يمين المرمى (أو اسحب، أو <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd>) لتسدد بعيداً عن الحارس.</div>
+          <div>كسر مثالي قريب جداً من الخط = <b>كسر مثالي! +2x</b> 🔥</div>
+        </div>
+        <div id="followGate" class="follow-gate">
+          <p class="follow-msg">لفتح اللعبة، تابع حسابنا على X أولاً 👇</p>
+          <a id="followXBtn" class="btn x-follow" href="https://x.com/intent/follow?screen_name=Alaadin32" target="_blank" rel="noopener">متابعة @Alaadin32 على 𝕏</a>
+          <p id="followStatus" class="follow-status" hidden>جاري التحقق من المتابعة...</p>
+        </div>
+        <button id="startBtn" class="btn primary" disabled>🔒 تابع @Alaadin32 لفتح اللعب</button>
+        <p class="best-line">أفضل نتيجة: <span id="bestStart">0</span></p>
+      </div>
+    </section>
+
+    <section id="overScreen" class="overlay" hidden>
+      <div class="card">
+        <h2>انتهت المباراة! 🏁</h2>
+        <div class="stats">
+          <div><span>النقاط</span><b id="finalScore">0</b></div>
+          <div><span>أفضل سلسلة</span><b id="finalStreak">0</b></div>
+          <div><span>مرات التسلل</span><b id="finalOffsides">0</b></div>
+          <div><span>الأهداف</span><b id="finalGoals">0</b></div>
+        </div>
+        <p id="newBest" class="newbest" hidden>🏆 رقم قياسي جديد!</p>
+        <button id="retryBtn" class="btn primary">العب مرة أخرى 🔁</button>
+        <a id="shareBtn" class="btn share" href="#" target="_blank" rel="noopener">شارك على X 𝕏</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="hint">اضغط مطوّلاً للانطلاق • اترك لتتراجع • راقب الخط الأحمر 🚩</footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

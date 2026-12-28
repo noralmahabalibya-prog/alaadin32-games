@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071a10">
+<meta id="metaDesc" name="description" content="صدّ ركلات الجزاء — أنت الحارس! اقرأ ميلان المنفّذ واغطس في الزاوية الصحيحة قبل أن يسدّد ميسي ورونالدو ومبابي وغيرهم.">
+<title>صدّ ركلات الجزاء 🧤⚽</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧤</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Apply requested / saved language before first paint (avoids RTL/LTR flash)
+  (function () {
+    var l = "ar";
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "ar" || q === "en" || q === "es") { l = q; try { localStorage.setItem("penalty_save_lang", l); } catch (e) {} }
+      else { var sv = localStorage.getItem("penalty_save_lang"); if (sv === "en" || sv === "es") l = sv; }
+    } catch (e) {}
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    if (l !== "ar") document.title = l === "en" ? "Penalty Save 🧤⚽" : "Para penaltis 🧤⚽";
+  })();
+</script>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-item"><span class="lbl" data-i18n="saves">الصدّات</span><span id="saves">0</span></div>
+    <div class="hud-item"><span class="lbl" data-i18n="best">الأفضل</span><span id="best">0</span></div>
+    <div class="hud-item lives-box"><span class="lbl" data-i18n="lives">الأرواح</span><span id="lives">❤️❤️❤️</span></div>
+    <button id="muteBtn" class="icon-btn" aria-label="كتم الصوت" title="كتم الصوت">🔊</button>
+  <div class="lang-switch" id="langSwitch" role="group" aria-label="اللغة / Language / Idioma" dir="ltr">
+    <button type="button" data-lang="ar" lang="ar">عربي</button><span class="sep" aria-hidden="true">|</span><button type="button" data-lang="en" lang="en">EN</button><span class="sep" aria-hidden="true">|</span><button type="button" data-lang="es" lang="es">ES</button>
+  </div>
+  </header>
+
+  <main id="stage">
+    <!-- Keeper selection -->
+    <section id="selectScreen" class="screen">
+      <div class="hero">
+        <h1><span data-i18n="title">صدّ ركلات الجزاء</span> <span class="ball">🧤</span></h1>
+        <p class="hook" data-i18n-html="hook">أنت الحارس! راقب ميلان جسم المنفّذ ونظرته، واغطس في الزاوية الصحيحة قبل أن يسدّد 👀🧤<br>كل هدف يدخل مرماك يكلّفك روحاً… 3 أهداف وتنتهي المباراة 💔</p>
+      </div>
+
+      <div id="followGate" class="follow-gate">
+        <div class="gate-lock">🔒</div>
+        <p class="follow-msg" data-i18n="followMsg">لفتح اللعبة واختيار حارسك، تابع حسابنا على X أولاً 👇</p>
+        <a id="followXBtn" class="btn x-follow" href="https://x.com/intent/follow?screen_name=Alaadin32" target="_blank" rel="noopener"><span data-i18n="followBtn">متابعة</span> <bdi dir="ltr">@Alaadin32</bdi> <span data-i18n="onX">على 𝕏</span></a>
+        <p id="followStatus" class="follow-status" hidden>جاري التحقق من المتابعة...</p>
+      </div>
+
+      <div class="select-head">
+        <h2 data-i18n="chooseKeeper">اختر حارسك</h2>
+        <span class="count-badge" data-i18n="keepersCount">7 حراس</span>
+      </div>
+      <div id="keepersGrid" class="keepers-grid locked" aria-label="قائمة الحراس" data-i18n-aria="keepersList"></div>
+
+      <div class="select-head">
+        <h2 data-i18n="takersTitle">المنفّذون</h2>
+        <span class="count-badge" data-i18n="takersCount">13 نجماً</span>
+      </div>
+      <div id="takersRow" class="takers-row" aria-label="المنفّذون" data-i18n-aria="takersTitle"></div>
+      <p class="best-line"><span data-i18n="bestLine">أفضل عدد صدّات:</span> <span id="bestSelect">0</span> 🧤</p>
+    </section>
+
+    <!-- Play -->
+    <section id="playScreen" class="screen" hidden>
+      <div id="keeperBar" class="player-bar"></div>
+      <div id="takerHud" class="keeper-hud"></div>
+      <div id="canvasWrap">
+        <canvas id="game" aria-label="مرمى ركلة الجزاء" data-i18n-aria="canvasLabel"></canvas>
+        <div id="banner" class="banner" hidden></div>
+        <div id="flash" class="flash" hidden></div>
+      </div>
+      <div id="divePad" class="dive-pad" dir="ltr" aria-label="زوايا الغطس" data-i18n-aria="diveZones">
+        <button class="dive-btn" data-zone="tl" type="button"><kbd>Q</kbd> <span data-i18n="zone_tl">يسار فوق</span> ↖</button>
+        <button class="dive-btn" data-zone="tr" type="button">↗ <span data-i18n="zone_tr">يمين فوق</span> <kbd>E</kbd></button>
+        <button class="dive-btn" data-zone="bl" type="button"><kbd>A</kbd> <span data-i18n="zone_bl">يسار تحت</span> ↙</button>
+        <button class="dive-btn mid" data-zone="c" type="button">⬆ <span data-i18n="zone_c">وسط</span> <kbd>W</kbd></button>
+        <button class="dive-btn" data-zone="br" type="button">↘ <span data-i18n="zone_br">يمين تحت</span> <kbd>D</kbd></button>
+      </div>
+      <div id="hint" class="hint">المس زاوية المرمى أو استخدم الأزرار لتغطس 🧤</div>
+      <button id="backBtn" class="btn ghost small">↩ <span data-i18n="changeKeeper">غيّر الحارس</span></button>
+    </section>
+
+    <!-- Game over -->
+    <section id="resultScreen" class="overlay" hidden>
+      <div id="resultCard" class="card result lose">
+        <div class="result-emoji">🧤</div>
+        <h2 data-i18n="gameOver">انتهت المباراة!</h2>
+        <p id="resultReason" class="reason"></p>
+        <div id="resultKeeper" class="result-player"></div>
+        <p id="resultLine" class="line"></p>
+        <div class="stats">
+          <div><span data-i18n="saves">الصدّات</span><b id="resSaves">0</b></div>
+          <div><span data-i18n="bestResult">أفضل نتيجة</span><b id="resBest">0</b></div>
+        </div>
+        <p id="newBest" class="newbest" hidden data-i18n="newRecord">🏆 رقم قياسي جديد!</p>
+        <div class="actions">
+          <button id="retryBtn" class="btn primary" data-i18n="playAgain">العب مجدداً 🔁</button>
+          <button id="changeBtn" class="btn ghost" data-i18n="changeKeeper">غيّر الحارس</button>
+          <a id="shareBtn" class="btn share" href="#" target="_blank" rel="noopener" data-i18n="share">شارك نتيجتك على X 𝕏</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot"><span data-i18n="title">صدّ ركلات الجزاء</span> • <bdi dir="ltr">@Alaadin32</bdi></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
