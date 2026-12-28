@@ -135,3 +135,32 @@ footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 1
 footer nav a { color: #dce9e2; text-decoration: none; font-weight: 700; }
 footer nav a:hover { color: var(--gold); }
 footer .social { justify-content: center; margin-bottom: 10px; }
+/* Site navigation */
+.site-nav { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 4px; }
+.site-nav a {
+  display: inline-flex; align-items: center; text-decoration: none; color: #dce9e2;
+  background: rgba(0,0,0,.28); border: 1px solid var(--border); border-radius: 999px;
+  padding: 5px 14px; font-weight: 800; font-size: 14px;
+}
+.site-nav a:hover { border-color: var(--border-strong); color: var(--gold); }
+.site-nav a[aria-current="page"] { background: var(--gold-soft); color: var(--gold); border-color: var(--border-strong); }
+
+/* Tools & bots */
+.tools .game h3 .en-name, .accounts .game h3 .en-name { display: block; font-size: 14px; font-weight: 700; color: var(--muted); text-align: right; }
+.features { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.features li { position: relative; padding-inline-start: 20px; color: #d3e3da; font-size: 14px; font-weight: 600; }
+.features li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--accent, var(--emerald-bright)); font-weight: 900; }
+.tools-feature {
+  display: flex; flex-direction: column; gap: 14px; margin: 26px 0 6px; padding: 20px 18px;
+  border-radius: var(--radius); background: linear-gradient(165deg, #143225, #0a1d15);
+  border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+}
+@media (min-width: 760px) { .tools-feature { flex-direction: row; align-items: center; justify-content: space-between; padding: 22px 26px; } .tools-feature .play { flex-shrink: 0; } }
+.tools-feature .badge {
+  display: inline-block; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-strong);
+  border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 12px; margin-bottom: 6px;
+}
+.tools-feature h2 { margin: 0 0 6px; font-size: 24px; font-weight: 900; color: var(--gold); }
+.tools-feature p { margin: 0; color: #d3e3da; font-weight: 600; }
+.tools-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tools-chips span { background: rgba(0,0,0,.3); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 700; color: #dce9e2; }
