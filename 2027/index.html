@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>ماذا ينتظرني في 2027؟ | لعبة توقعات 2027 - علاء الدين</title>
-  <meta name="description" content="لعبة ماذا ينتظرني في 2027؟ من علاء الدين: شغّل الكاميرا زي الفلتر، وشوف شنو مخبّي لك عام 2027 من بين أكثر من 24 مفاجأة مضحكة، وشارك نتيجتك مع أصحابك. مجانية وبدون تسجيل." />
+  <meta name="description" content="لعبة ماذا ينتظرني في 2027؟ من علاء الدين: شغّل الكاميرا زي الفلتر، اضرب كرة 2027 ووجّهها بميلان راسك، وشوف شنو مخبّي لك عام 2027 وشارك نتيجتك مع أصحابك. مجانية وبدون تسجيل." />
   <link rel="canonical" href="https://alaadin32.com/2027/" />
   <meta property="og:title" content="ماذا ينتظرني في 2027؟ | لعبة توقعات 2027 - علاء الدين" />
-  <meta property="og:description" content="شغّل الكاميرا وشوف شنو مخبّي لك عام 2027: زواج، فلوس، سفر، سيارة جديدة ولا شي ثاني؟ جرّب حظك وشارك النتيجة." />
+  <meta property="og:description" content="شغّل الكاميرا، اضرب كرة 2027 وشوف في أي خانة تطيح: زواج، فلوس ولا شي ثاني؟ جرّب حظك وشارك النتيجة." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alaadin32.com/2027/" />
   <meta property="og:locale" content="ar_AR" />
@@ -23,175 +23,54 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4076141834850898"
        crossorigin="anonymous"></script>
   <style>
+    [hidden] { display: none !important; }
     .g-wrap { padding-top: 14px; }
     .stage {
-      position: relative; width: min(440px, 100%); margin: 0 auto; aspect-ratio: 9 / 16;
-      max-height: calc(100dvh - 24px); min-height: 560px;
-      border-radius: 26px; overflow: hidden; isolation: isolate;
+      position: relative; width: min(100%, 440px, calc((100dvh - 150px) * 9 / 16)); min-width: min(100%, 300px); margin: 0 auto; aspect-ratio: 9 / 16;
+      border-radius: 24px; overflow: hidden; isolation: isolate;
       border: 1.5px solid rgba(240, 194, 75, .45); box-shadow: 0 22px 50px rgba(0,0,0,.55);
-      background: #120a2e; color: #fff; user-select: none; -webkit-user-select: none;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 200, 120, .35), transparent 45%), radial-gradient(circle at 10% 70%, rgba(236, 72, 153, .35), transparent 50%), radial-gradient(circle at 90% 60%, rgba(56, 189, 248, .3), transparent 50%), linear-gradient(170deg, #3b1d7a, #1a0f3d 55%, #0b0720);
+      color: #fff; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
     }
-    .stage { min-height: 0; }
-    /* Short phones: tighten the site header so the whole stage fits on the first screen */
-    @media (max-height: 720px) {
-      .topbar { padding-top: 8px; padding-bottom: 2px; }
-      .site-nav { padding-top: 4px; padding-bottom: 0; }
-      .g-wrap { padding-top: 8px; }
+    .stage.full {
+      position: fixed; inset: 0; margin: auto; z-index: 1000; width: min(100vw, calc(100dvh * 0.62)); min-width: 0; height: 100vh; height: 100dvh;
+      aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: 0 0 0 100vmax #08050f;
     }
-    .bg, .cam { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .bg {
-      background:
-        radial-gradient(circle at 50% 18%, rgba(255, 214, 102, .35), transparent 38%),
-        radial-gradient(circle at 15% 80%, rgba(236, 72, 153, .35), transparent 45%),
-        radial-gradient(circle at 85% 70%, rgba(56, 189, 248, .3), transparent 45%),
-        linear-gradient(170deg, #2a1664 0%, #1a0f3d 45%, #0b0720 100%);
-      overflow: hidden;
-    }
-    .bg i {
-      position: absolute; font-style: normal; opacity: .55; filter: drop-shadow(0 0 8px rgba(255,255,255,.25));
-      animation: floaty linear infinite; bottom: -12%;
-    }
-    @keyframes floaty { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-125vh) rotate(360deg); } }
-    .bg .stars { position: absolute; inset: 0; background-image:
-      radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 72% 12%, #ffe9a8, transparent),
-      radial-gradient(1px 1px at 42% 36%, #fff, transparent), radial-gradient(2px 2px at 88% 42%, #fff, transparent),
-      radial-gradient(1px 1px at 28% 62%, #ffe9a8, transparent), radial-gradient(1.5px 1.5px at 62% 78%, #fff, transparent),
-      radial-gradient(1px 1px at 8% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 92% 90%, #ffe9a8, transparent);
-      animation: twinkle 2.4s ease-in-out infinite alternate; }
-    @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
-    .cam { object-fit: cover; transform: scaleX(-1); display: none; background: #000; }
-    .stage.camera .cam { display: block; }
-    .stage.camera .bg { display: none; }
-    .shade { position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
-    .stage:not(.camera) .shade { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, transparent 25%, transparent 60%, rgba(0,0,0,.35) 100%); }
-
-    .prompt {
-      position: absolute; top: 4.5%; left: 4%; right: 4%; margin: 0; text-align: center;
-      font-size: clamp(22px, 6.6vw, 30px); font-weight: 900; line-height: 1.35; color: #fff;
-      text-shadow: 0 2px 0 rgba(0,0,0,.55), 0 0 14px rgba(0,0,0,.6);
-    }
-    .prompt small { display: block; font-size: .55em; color: #ffd966; font-weight: 800; letter-spacing: .5px; }
-
-    .card-zone { position: absolute; top: 21%; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
-    .card {
-      width: 34%; aspect-ratio: 1 / 1.08; border-radius: 22%;
-      display: grid; place-items: center; position: relative;
-      background: linear-gradient(160deg, #ffffff, #f3ecff);
-      border: 3px solid rgba(255,255,255,.9);
-      box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 -6px 0 rgba(120, 80, 200, .18);
-      transition: transform .12s ease;
-    }
-    .card .em { font-size: clamp(44px, 15vw, 70px); line-height: 1; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji", sans-serif; }
-    .card.tick { animation: cardTick .12s ease; }
-    @keyframes cardTick { 0% { transform: translateY(-8%) scale(.94); } 100% { transform: none; } }
-    .card.idle .em { animation: bob 1.8s ease-in-out infinite; }
-    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
-    .stage.spinning .card { box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 4px rgba(255, 217, 102, .55); }
-    .card.win { animation: pop .7s cubic-bezier(.2, 1.6, .4, 1); border-color: #ffd966; box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 5px #ffd966, 0 0 40px rgba(255, 217, 102, .8); }
-    @keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1.06); } }
-
-    .result {
-      position: absolute; top: 56%; left: 5%; right: 5%; text-align: center;
-      opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .35s ease, transform .35s ease; pointer-events: none;
-    }
-    .stage.done .result { opacity: 1; transform: none; }
-    .result .who { font-weight: 800; font-size: clamp(14px, 3.8vw, 17px); color: #ffe9a8; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
-    .result .title {
-      display: inline-block; max-width: 100%; margin-top: 4px; padding: 4px 18px; border-radius: 16px;
-      font-weight: 900; font-size: clamp(22px, 6.4vw, 30px); line-height: 1.35; color: #1b1200;
-      background: linear-gradient(180deg, #ffe08a, #f0b93a); box-shadow: 0 4px 0 #9a6d0c, 0 10px 24px rgba(0,0,0,.45);
-    }
-    .result .cap { margin-top: 8px; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.7); }
-
-    .intro {
-      position: absolute; top: 55%; left: 6%; right: 6%; text-align: center;
-      transition: opacity .25s ease;
-    }
-    .stage.spinning .intro, .stage.done .intro { opacity: 0; pointer-events: none; }
-    .intro p { margin: 0 0 10px; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); text-shadow: 0 2px 6px rgba(0,0,0,.85); }
-    .name-field { display: flex; flex-direction: column; gap: 4px; align-items: center; }
-    .name-field label { font-size: 13px; font-weight: 700; color: #f1e9ff; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
-    .name-field input {
-      width: min(240px, 80%); text-align: center; font: inherit; font-weight: 800; font-size: 16px;
-      color: #fff; background: rgba(0,0,0,.42); border: 1.5px solid rgba(255,255,255,.35); border-radius: 14px; padding: 8px 12px; outline: none;
-    }
-    .name-field input:focus { border-color: #ffd966; }
-    .name-field input::placeholder { color: rgba(255,255,255,.6); font-weight: 600; }
-
-    .wood {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 25%;
-      background:
-        repeating-linear-gradient(180deg, rgba(120, 62, 10, .18) 0 6px, rgba(255, 220, 150, .08) 6px 12px),
-        linear-gradient(180deg, #f2b45c 0%, #d98f3a 45%, #b86f24 100%);
-      border-top: 3px solid rgba(255, 226, 160, .8);
-      box-shadow: 0 -8px 24px rgba(0,0,0,.35);
-    }
-    .strip {
-      position: absolute; left: 0; right: 0; bottom: 8.5%; height: 15%;
-      display: flex; align-items: flex-end; gap: 2.2%; padding: 0 3%;
-      overflow-x: auto; overflow-y: visible; scroll-behavior: smooth; scrollbar-width: none;
-      direction: rtl;
-    }
-    .strip::-webkit-scrollbar { display: none; }
-    .tile {
-      flex: 0 0 13.5%; height: 62%; position: relative; border-radius: 12px 12px 8px 8px;
-      display: grid; place-items: center; background: rgba(255,255,255,.92);
-      border: 2px solid rgba(255,255,255,.9); box-shadow: 0 4px 10px rgba(0,0,0,.3);
-      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
-    }
-    .tile::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -34%; height: 30%; border-radius: 4px; background: linear-gradient(180deg, #ffb347, #f08a1d); opacity: .9; }
-    .tile span { font-size: clamp(20px, 6.4vw, 30px); line-height: 1; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji", sans-serif; }
-    .tile.cur { transform: translateY(-14%) scale(1.12); box-shadow: 0 0 0 3px #ffd966, 0 6px 14px rgba(0,0,0,.4); }
-    .tile.win { transform: translateY(-26%) scale(1.28); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffd966, 0 8px 18px rgba(0,0,0,.45); z-index: 2; }
-    .stage.done .tile:not(.win) { opacity: .7; }
-
-    .controls {
-      position: absolute; left: 2%; right: 2%; bottom: 1.2%; height: 7%;
-      display: flex; gap: 8px; align-items: stretch; justify-content: center;
-    }
-    .btn {
-      font: inherit; font-weight: 900; font-size: clamp(13px, 3.8vw, 16px); border: 0; cursor: pointer; border-radius: 12px;
-      padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
-      color: #1b1200; background: linear-gradient(180deg, #ffe08a, #f0b93a); box-shadow: 0 3px 0 #8a5f08, 0 6px 14px rgba(0,0,0,.35);
-      flex: 1 1 0; min-width: 0;
-    }
-    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a5f08; }
-    .btn[disabled] { opacity: .6; cursor: default; }
-    .btn.alt { color: #fff; background: linear-gradient(180deg, #3b2a7a, #241852); box-shadow: 0 3px 0 #120a2e, 0 6px 14px rgba(0,0,0,.35); }
-    .btn.share { color: #fff; background: linear-gradient(180deg, #22c55e, #15803d); box-shadow: 0 3px 0 #0b4a26, 0 6px 14px rgba(0,0,0,.35); }
-    .btn.small { flex: 0 1 auto; font-size: clamp(12px, 3.4vw, 14px); padding: 0 10px; }
-    .stage.spinning .controls .btn { visibility: hidden; }
-    .hidden, [hidden] { display: none !important; }
-
-    .mode-note {
-      position: absolute; top: 1.2%; left: 3%; font-size: 11px; font-weight: 800; color: #fff;
-      background: rgba(0,0,0,.45); border-radius: 999px; padding: 1px 9px; z-index: 3;
-    }
-    .fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
-    .toast {
-      position: absolute; left: 50%; bottom: 27%; transform: translate(-50%, 10px); z-index: 5;
-      background: rgba(0,0,0,.82); color: #fff; font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px;
-      opacity: 0; transition: opacity .25s ease, transform .25s ease; pointer-events: none; white-space: nowrap; max-width: 92%;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    .sound {
-      position: absolute; top: 1.2%; right: 3%; z-index: 3; width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
-      background: rgba(0,0,0,.45); color: #fff; font-size: 16px; display: grid; place-items: center;
-    }
-    .back-home { position: absolute; top: 1.2%; right: calc(3% + 38px); z-index: 3; font-size: 11px; font-weight: 800; color: #fff; text-decoration: none;
-      background: rgba(0,0,0,.45); border-radius: 999px; padding: 4px 10px; }
-
-    .saved-view { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.88); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; }
-    .saved-view img { max-height: 74dvh; max-width: 100%; border-radius: 16px; }
-    .saved-view p { margin: 0; color: #fff; font-weight: 800; text-align: center; }
-    .saved-view button { font: inherit; font-weight: 900; border: 0; border-radius: 12px; padding: 8px 22px; background: #ffd966; color: #1b1200; }
-
-    .about-game { margin: 22px auto 0; width: min(760px, 100%); }
-    .about-game h1 { font-size: clamp(24px, 5.5vw, 34px); }
-    .about-game .outs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0; }
-    .about-game .outs li { background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-weight: 700; font-size: 14px; color: #dce9e2; }
-    @media (prefers-reduced-motion: reduce) { .bg i { animation: none; } }
+    body.playing { overflow: hidden; }
+    @media (max-width: 600px) { .stage.full { width: 100vw; } }
+    .cam, .cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .cam { object-fit: cover; transform: scaleX(-1); opacity: 0; }
+    .stage.camera .cam { opacity: 1; }
+    .cv { touch-action: none; z-index: 1; }
+    .panel { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 22px; text-align: center; background: linear-gradient(180deg, rgba(14,8,34,.55), rgba(14,8,34,.8) 45%, rgba(14,8,34,.35)); }
+    .panel p { margin: 0; font-size: 15px; line-height: 1.8; max-width: 300px; }
+    .panel .ttl { font-size: 22px; font-weight: 900; text-shadow: 0 2px 0 #000, 0 0 6px #000; }
+    .panel small { opacity: .7; font-size: 12px; line-height: 1.6; max-width: 280px; }
+    .btn { font-family: inherit; font-weight: 800; font-size: 17px; border: 0; border-radius: 999px; padding: 10px 30px; cursor: pointer; color: #2a1600; background: linear-gradient(180deg, #ffd76a, #f0a92e); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+    .btn:disabled { opacity: .6; }
+    .btn.alt { background: rgba(20, 12, 40, .78); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+    .btn.small { font-size: 13.5px; padding: 7px 14px; }
+    .corner { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + 10px); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0,0,0,.28); color: #fff; font-size: 16px; cursor: pointer; padding: 0; opacity: .8; }
+    #soundBtn { left: 10px; } #exitBtn { right: 10px; }
+    .hint { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); bottom: 130px; width: max-content; max-width: 92%; pointer-events: none; text-align: center; font-weight: 800; font-size: 14.5px; line-height: 1.5; padding: 6px 14px; border-radius: 14px; background: rgba(40, 20, 5, .72); }
+    .hint:empty { display: none; }
+    .pads { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); display: flex; justify-content: space-between; align-items: center; direction: ltr; pointer-events: none; }
+    .pads button { pointer-events: auto; touch-action: none; }
+    .pad { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); background: rgba(50, 25, 5, .38); color: #fff; font-size: 20px; }
+    .pad.on { background: rgba(50, 25, 5, .7); }
+    #tiltBtn { direction: rtl; }
+    .result { position: absolute; z-index: 2; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; animation: up .4s ease; }
+    @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .toast { position: absolute; z-index: 6; left: 50%; top: 42%; transform: translateX(-50%); width: max-content; max-width: 88%; background: rgba(0,0,0,.82); padding: 9px 16px; border-radius: 14px; font-size: 14px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .toast.show { opacity: 1; }
+    .saved-view { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; color: #fff; text-align: center; }
+    .saved-view img { max-width: 92vw; max-height: 74vh; border-radius: 12px; -webkit-touch-callout: default; }
+    .saved-view p { margin: 0; }
+    .saved-view button { font-family: inherit; font-weight: 700; padding: 8px 26px; border-radius: 999px; border: 0; }
+    .about-game { margin-top: 26px; }
+    .outs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+    .outs li { padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: 14px; }
   </style>
 </head>
 <body>
@@ -214,57 +93,40 @@
 
   <main class="wrap g-wrap">
     <section class="stage" id="stage" aria-label="لعبة ماذا ينتظرني في 2027">
-      <div class="bg" id="bg" aria-hidden="true"><div class="stars"></div></div>
       <video class="cam" id="cam" playsinline webkit-playsinline muted autoplay aria-hidden="true"></video>
-      <div class="shade" aria-hidden="true"></div>
-
-      <span class="mode-note" id="modeNote">وضع بدون كاميرا</span>
-      <button type="button" class="sound" id="soundBtn" aria-label="كتم الصوت" aria-pressed="false">🔊</button>
-      <a class="back-home" href="../">كل الألعاب</a>
-
-      <h2 class="prompt">سيكون عام 2027<br>الخاص بك..<small id="promptSub">شنو مخبّي لك؟</small></h2>
-
-      <div class="card-zone">
-        <div class="card idle" id="card"><span class="em" id="cardEm">🔮</span></div>
+      <canvas class="cv" id="cv" aria-label="سيكون عام 2027 الخاص بك.."></canvas>
+      <button type="button" class="corner" id="soundBtn" aria-label="كتم الصوت" hidden>🔊</button>
+      <button type="button" class="corner" id="exitBtn" aria-label="خروج" hidden>✕</button>
+      <div class="panel" id="intro">
+        <div class="ttl">سيكون عام 2027 الخاص بك..</div>
+        <p>اضرب كرة 2027 بمضرب الغولف، ووجّهها بميلان راسك لين تطيح في خانة، وشوف شنو يستناك!</p>
+        <button type="button" class="btn" id="startBtn">ابدأ</button>
+        <button type="button" class="btn alt small" id="noCamBtn">العب بدون كاميرا</button>
+        <small>صورة الكاميرا تبقى على جهازك وما تنرسلش لأي مكان.</small>
       </div>
-
-      <div class="intro" id="intro">
-        <p>اضغط «ابدأ» وشوف مفاجأتك في 2027 🎉</p>
-        <div class="name-field">
-          <label for="nameInput">اسمك (اختياري)</label>
-          <input id="nameInput" type="text" maxlength="20" autocomplete="given-name" placeholder="اكتب اسمك هنا" />
-        </div>
+      <div class="hint" id="hint"></div>
+      <div class="pads" id="pads" hidden>
+        <button type="button" class="pad" id="padL" aria-label="يسار">◀</button>
+        <button type="button" class="btn alt small" id="tiltBtn" hidden>📱 فعّل ميل الهاتف</button>
+        <button type="button" class="pad" id="padR" aria-label="يمين">▶</button>
       </div>
-
-      <div class="result" id="result" aria-live="polite">
-        <div class="who" id="resWho"></div>
-        <div class="title" id="resTitle"></div>
-        <div class="cap" id="resCap"></div>
+      <div class="result" id="result" hidden>
+        <span class="sr" id="resText" aria-live="polite"></span>
+        <button type="button" class="btn small" id="againBtn">جرّب مرة ثانية</button>
+        <button type="button" class="btn alt small" id="shareBtn">شارك النتيجة</button>
+        <button type="button" class="btn alt small" id="saveBtn">حفظ صورة</button>
       </div>
-
-      <div class="wood" aria-hidden="true"></div>
-      <div class="strip" id="strip" aria-hidden="true"></div>
-
-      <div class="controls" id="controls">
-        <button type="button" class="btn" id="startBtn">ابدأ 🎲</button>
-        <button type="button" class="btn alt small" id="noCamBtn">بدون كاميرا</button>
-        <button type="button" class="btn" id="againBtn" hidden>جرّب مرة ثانية 🔁</button>
-        <button type="button" class="btn share" id="shareBtn" hidden>شارك النتيجة</button>
-        <button type="button" class="btn alt small" id="saveBtn" hidden>حفظ صورة</button>
-      </div>
-
-      <canvas class="fx" id="fx" aria-hidden="true"></canvas>
       <div class="toast" id="toast" role="status"></div>
     </section>
 
     <section class="page about-game">
       <article>
         <h1>ماذا ينتظرني في 2027؟</h1>
-        <p>لعبة توقعات مرحة من علاء الدين على طريقة فلاتر تيك توك. اضغط «ابدأ» واسمح للكاميرا إذا حبيت تشوف نفسك داخل اللعبة، أو العب بدون كاميرا. البطاقة فوق راسك تلف بسرعة بين الخيارات وتوقف على مفاجأتك في عام 2027، وبعدها تقدر تشارك النتيجة مع أصحابك أو تحفظها صورة.</p>
-        <h2>الخيارات في اللعبة</h2>
+        <p>لعبة مرحة من علاء الدين على طريقة فلاتر تيك توك. اضغط «ابدأ» واسمح للكاميرا، ثم افتح فمك أو المس الشاشة عشان يضرب مضرب الغولف كرة 2027. ميّل راسك يمين ويسار ووجّه الكرة وهي تتنطط، لين تطيح في وحدة من الخانات وتطلع مفاجأتك. ولو بدون كاميرا، تحكّم بميل الهاتف أو باللمس أو بالأسهم. بعدها شارك النتيجة أو احفظها صورة.</p>
+        <h2>الخانات في اللعبة</h2>
         <ul class="outs" id="outsList"></ul>
         <h2>الخصوصية</h2>
-        <p>صورة الكاميرا تتعرض على جهازك فقط، وما تنرسل ولا تنحفظ في أي سيرفر. اللعبة للترفيه والتسلية فقط.</p>
+        <p>صورة الكاميرا وتتبّع حركة الوجه يصيروا على جهازك فقط، وما ينرسلوا ولا ينحفظوا في أي سيرفر. اللعبة للترفيه والتسلية فقط.</p>
         <a class="back" href="../">◀ ارجع لكل الألعاب</a>
       </article>
     </section>
@@ -291,388 +153,559 @@
   (function () {
     "use strict";
     var URL_GAME = "https://alaadin32.com/2027/";
+    var TITLE = "سيكون عام 2027 الخاص بك..";
+    var MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/";
+    var MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+    var EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    // Left to right, as in the original filter
     var OUTCOMES = [
-      { e: "💍", t: "زواج", c: "جهّز نفسك، الفرحة الكبيرة جاية! 🎉" },
-      { e: "💰", t: "فلوس كثيرة", c: "جيبك حيكون تقيل في 2027 😎" },
-      { e: "🚗", t: "سيارة جديدة", c: "اختار اللون من توا! 🔑" },
-      { e: "🏠", t: "بيت جديد", c: "مبروك الدار الجديدة مقدماً 🏡" },
-      { e: "✈️", t: "سفر", c: "جهّز الشنطة، الرحلة تستناك 🧳" },
-      { e: "👶", t: "مولود جديد", c: "البيت حيتعمّر فرحة وصياح 😄" },
-      { e: "🎓", t: "نجاح وتخرّج", c: "التعب ما راحش هدر، مبروك! 🎓" },
-      { e: "💼", t: "وظيفة جديدة", c: "باب رزق جديد يتفتح لك 🚪" },
-      { e: "📱", t: "آيفون جديد", c: "الكاميرا الجديدة تستناك 📸" },
-      { e: "🏆", t: "إنجاز كبير", c: "اسمك حينكتب بالذهب ✨" },
-      { e: "⚽", t: "ريال مدريد يفوز بالأبطال", c: "هلا مدريد! جهّز التيشيرت 🤍" },
-      { e: "🕋", t: "عمرة", c: "ربنا يتقبل منك ويجعلها قريبة 🤲" },
-      { e: "😴", t: "نوم وكسل", c: "المنبه حيستسلم قبلك 😂" },
-      { e: "🍔", t: "أكل وتسمين", c: "الدايت نبدوه في 2028 😅" },
-      { e: "🏋️", t: "رياضة وتنحيف", c: "حتطلع بعضلات جديدة 💪" },
-      { e: "🎉", t: "فرح ووناسة", c: "سنة ضحك وطلعات حلوة 🥳" },
-      { e: "📚", t: "دراسة", c: "الكتب تستناك، شد حيلك 🤓" },
-      { e: "🌟", t: "شهرة على السوشيال", c: "المتابعين حيزيدوا، جهّز المحتوى 📈" },
-      { e: "🧕", t: "حماتك تزورك كل يوم", c: "جهّز الشاهي والحلو 😂" },
-      { e: "💸", t: "ديون", c: "رتّب حساباتك من توا 😅" },
-      { e: "🤝", t: "صحبة جديدة", c: "صاحب جديد حيدخل حياتك 🤗" },
-      { e: "🌍", t: "هجرة", c: "بداية جديدة في بلاد بعيدة ✈️" },
-      { e: "🛍️", t: "تسوق", c: "الكروت حتسخن من كثر الشراء 🛒" },
-      { e: "🎁", t: "مفاجأة حلوة", c: "شي حلو ما كنتش متوقعه 🤩" },
-      { e: "🐱", t: "حيوان أليف جديد", c: "عضو جديد في العائلة 🐾" },
-      { e: "☕", t: "قهوة وراحة بال", c: "سنة هادية ومزاج رايق 😌" }
+      { e: "💍", t: "خطوبة", c: "الخاتم جاي في الطريق 💍" },
+      { e: "💵", t: "فلوس واجد", c: "جيبك حيكون تقيل هالسنة 😎" },
+      { e: "🏥", t: "زيارة للمستشفى", c: "ردّ بالك على صحتك، ربي يعافيك" },
+      { e: "🤕", t: "إصابة", c: "امشي بالشوية ورد بالك 😅" },
+      { e: "🤰", t: "مولود جديد", c: "فرد جديد في العائلة 👶" },
+      { e: "💒", t: "زواج", c: "جهّز روحك، الفرح قرّب 🎉" },
+      { e: "⚰️", t: "الوداع الأخير", c: "مجرد مزحة.. بعيد الشر عليك 😅" }
     ];
-
     var $ = function (id) { return document.getElementById(id); };
-    var stage = $("stage"), cam = $("cam"), card = $("card"), cardEm = $("cardEm"), strip = $("strip");
-    var startBtn = $("startBtn"), noCamBtn = $("noCamBtn"), againBtn = $("againBtn"), shareBtn = $("shareBtn"), saveBtn = $("saveBtn");
-    var nameInput = $("nameInput"), modeNote = $("modeNote"), toastEl = $("toast"), fx = $("fx");
-    var stream = null, cameraOn = false, spinning = false, lastResult = -1, soundOn = true, audioCtx = null;
-    var tiles = [];
+    var stage = $("stage"), cam = $("cam"), cv = $("cv"), ctx = cv.getContext("2d");
+    var intro = $("intro"), hint = $("hint"), pads = $("pads"), resultEl = $("result"), tiltBtn = $("tiltBtn");
+    var startBtn = $("startBtn"), noCamBtn = $("noCamBtn"), soundBtn = $("soundBtn"), exitBtn = $("exitBtn");
+    OUTCOMES.forEach(function (o, i) { var li = document.createElement("li"); li.textContent = (i === 5 ? "🤵👰" : o.e) + " " + o.t; $("outsList").appendChild(li); });
 
-    // Fair random index using crypto
-    function randInt(n) {
-      var limit = Math.floor(4294967296 / n) * n, a = new Uint32Array(1), x;
-      do { crypto.getRandomValues(a); x = a[0]; } while (x >= limit);
-      return x % n;
+    var toastT;
+    function toast(m) { var el = $("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 2600); }
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+    function mk(w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+
+    // ---- Physics (world units: width 360; floor = bottom of the slots) ----
+    var WW = 360, N = 7, SIDE = 8, DIV = 7, R = 16, GRAV = 1100;
+    var PITCH = (WW - 2 * SIDE + DIV) / N;          // slot + divider
+    var GAP = PITCH - DIV;
+    var DEPTH = 60;                                  // divider height
+    var WALL = 190, PLAT = 182, START_OFF = 168;
+    var BOUNCES = [700, 630, 560, 480];
+    function slotX(i) { return SIDE + GAP / 2 + i * PITCH; }
+    function newBall(floor) { return { x: -50, y: floor - PLAT - R, vx: 0, vy: 0, a: 0, bounces: 0, floor: floor, inside: -1, air: 0, hit: 0 }; }
+    function launch(b, rnd) { b.vx = 90 + rnd() * 330; b.vy = -560 - rnd() * 120; b.bounces = 0; b.air = 0; }
+    function collideSeg(b, x1, y1, x2, y2, rad, rest) {
+      var dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+      var t = l2 ? ((b.x - x1) * dx + (b.y - y1) * dy) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+      var cx = x1 + dx * t, cy = y1 + dy * t, nx = b.x - cx, ny = b.y - cy, d = Math.sqrt(nx * nx + ny * ny), m = R + rad;
+      if (d >= m || d === 0) return 0;
+      nx /= d; ny /= d; b.x = cx + nx * m; b.y = cy + ny * m;
+      var vn = b.vx * nx + b.vy * ny;
+      if (vn < 0) { b.vx -= (1 + rest) * vn * nx; b.vy -= (1 + rest) * vn * ny; if (Math.abs(nx) < 0.2 && ny < 0) b.vx += nx >= 0 ? 40 : -40; return -vn; }
+      return 0;
+    }
+    function stepBall(b, tilt, dt, rnd) {
+      var top = b.floor - DEPTH;
+      b.air += dt;
+      b.vy += GRAV * dt;
+      if (b.inside < 0) {
+        var amt = Math.abs(tilt);
+        if (amt > 0.02 && b.crossed) b.vx += (tilt * 230 - b.vx) * Math.min(1, dt * 4.5 * Math.min(1, 0.4 + amt));
+        else b.vx *= (1 - 0.7 * dt);
+        if (b.vx > 340) b.vx = 340; if (b.vx < -340) b.vx = -340;
+      }
+      b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.vx * dt / R;
+      if (!b.crossed && b.vx < 140) b.vx = 160;
+      if (b.x >= SIDE + R) b.crossed = true;
+      if (b.crossed && b.x < SIDE + R) { b.x = SIDE + R; if (b.vx < 0) { b.hit = tilt < 0 ? 0 : -b.vx; b.vx = tilt < -0.1 ? 0 : -b.vx * 0.6; } }
+      if (b.x > WW - SIDE - R) { b.x = WW - SIDE - R; if (b.vx > 0) { b.hit = tilt > 0 ? 0 : b.vx; b.vx = tilt > 0.1 ? 0 : -b.vx * 0.6; } }
+      if (b.bounces < BOUNCES.length && b.inside < 0) {
+        if (b.y > top - R && b.vy > 0) {
+          b.y = top - R; b.hit = b.vy;
+          b.vy = -BOUNCES[b.bounces] * (0.92 + rnd() * 0.16);
+          b.vx = b.vx * (0.85 + 0.15 * Math.abs(tilt)) + (rnd() - 0.5) * 380 * (1 - Math.min(1, Math.abs(tilt) * 1.5));
+          b.bounces++;
+        }
+        return;
+      }
+      var i, k;
+      for (i = 1; i < N; i++) {
+        var dxp = SIDE + i * PITCH - DIV / 2;
+        k = collideSeg(b, dxp, top + DIV / 2, dxp, b.floor + 10, DIV / 2, 0.45);
+        if (k > b.hit) b.hit = k;
+      }
+      if (b.inside < 0 && b.y > top + 14) { b.inside = Math.max(0, Math.min(N - 1, Math.floor((b.x - SIDE) / PITCH))); }
+      if (b.inside >= 0) {
+        var c = slotX(b.inside), lim = GAP / 2 - R;
+        if (b.x < c - lim) { b.x = c - lim; b.vx = Math.abs(b.vx) * 0.4; }
+        if (b.x > c + lim) { b.x = c + lim; b.vx = -Math.abs(b.vx) * 0.4; }
+        b.vx += (c - b.x) * 30 * dt; b.vx *= (1 - 6 * dt);
+      } else if (b.air > 14 && Math.abs(b.vx) < 60) { b.vx += b.x > WW / 2 ? -200 : 200; }
+      if (b.y > b.floor - R) {
+        b.y = b.floor - R;
+        if (b.vy > 0) { if (b.vy > 120) b.hit = b.vy; b.vy = b.vy > 160 ? -b.vy * 0.32 : 0; }
+      }
     }
 
-    // Build tiles + list
-    var outsList = $("outsList");
-    OUTCOMES.forEach(function (o, i) {
-      var d = document.createElement("div");
-      d.className = "tile"; d.dataset.i = i;
-      d.innerHTML = "<span></span>"; d.firstChild.textContent = o.e;
-      strip.appendChild(d); tiles.push(d);
-      var li = document.createElement("li"); li.textContent = o.e + " " + o.t; outsList.appendChild(li);
+    // ---- Sprites ----
+    var icons = OUTCOMES.map(function (o, i) {
+      var c = mk(256, 256), g = c.getContext("2d");
+      g.textAlign = "center"; g.textBaseline = "middle";
+      if (i === 5) {
+        g.font = "160px " + EMOJI; g.fillText("🤵", 84, 118);
+        g.font = "160px " + EMOJI; g.fillText("👰", 170, 150);
+      } else { g.font = "200px " + EMOJI; g.fillText(o.e, 128, 138); }
+      return c;
     });
-
-    // Floating background emojis
-    (function () {
-      var bg = $("bg");
-      for (var k = 0; k < 12; k++) {
-        var s = document.createElement("i");
-        s.textContent = OUTCOMES[randInt(OUTCOMES.length)].e;
-        s.style.left = (randInt(92)) + "%";
-        s.style.fontSize = (18 + randInt(22)) + "px";
-        s.style.animationDuration = (9 + randInt(9)) + "s";
-        s.style.animationDelay = (-randInt(12)) + "s";
-        bg.appendChild(s);
+    var wood = (function () {
+      var S = 2, c = mk(700 * S, 460 * S), g = c.getContext("2d"), seed = 7;
+      var r = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      g.scale(S, S);
+      var gr = g.createLinearGradient(0, 0, 300, 460); gr.addColorStop(0, "#f2c06e"); gr.addColorStop(0.5, "#e6a955"); gr.addColorStop(1, "#d9973f");
+      g.fillStyle = gr; g.fillRect(0, 0, 700, 460);
+      var knots = []; for (var k = 0; k < 9; k++) knots.push([r() * 700, r() * 460, 30 + r() * 40]);
+      for (var y = -10; y < 470; y += 2.2 + r() * 4) {
+        var ph = r() * 6, dark = r() > 0.35;
+        g.strokeStyle = dark ? "rgba(176,98,28," + (0.12 + r() * 0.3) + ")" : "rgba(255,230,170," + (0.15 + r() * 0.3) + ")";
+        g.lineWidth = 0.8 + r() * 3.6; g.beginPath();
+        for (var x = 0; x <= 700; x += 8) {
+          var yy = y + Math.sin(x / 60 + ph * 0.15 + y / 40) * 6 + Math.sin(x / 23 + y / 15) * 1.6;
+          for (k = 0; k < knots.length; k++) { var kx = x - knots[k][0], ky = y - knots[k][1], q = Math.exp(-(kx * kx) / (knots[k][2] * knots[k][2] * 2) - (ky * ky) / 500); yy += (ky < 0 ? -1 : 1) * q * 13; }
+          if (x) g.lineTo(x, yy); else g.moveTo(x, yy);
+        }
+        g.stroke();
       }
+      knots.forEach(function (kn) { g.fillStyle = "rgba(150,80,25,.45)"; g.beginPath(); g.ellipse(kn[0], kn[1], 7, 3, 0, 0, 7); g.fill(); });
+      return c;
+    })();
+    var ballSpr = (function () {
+      var c = mk(160, 160), g = c.getContext("2d");
+      var gr = g.createRadialGradient(58, 52, 6, 80, 80, 82); gr.addColorStop(0, "#ff5a55"); gr.addColorStop(0.45, "#c8101c"); gr.addColorStop(1, "#5e0008");
+      g.fillStyle = gr; g.beginPath(); g.arc(80, 80, 79, 0, 7); g.fill();
+      [[44, 46, 22], [118, 116, 20], [118, 44, 13], [42, 118, 13]].forEach(function (f) {
+        g.strokeStyle = "rgba(255,205,90,.85)"; g.lineWidth = 2.4;
+        for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; g.beginPath(); g.moveTo(f[0] + Math.cos(a) * f[2] * 0.35, f[1] + Math.sin(a) * f[2] * 0.35); g.lineTo(f[0] + Math.cos(a) * f[2], f[1] + Math.sin(a) * f[2]); g.stroke(); }
+      });
+      g.direction = "ltr"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "900 50px Arial, sans-serif";
+      g.lineJoin = "round"; g.lineWidth = 8; g.strokeStyle = "#4a0005"; g.strokeText("2027", 80, 83); g.fillStyle = "#ffd54a"; g.fillText("2027", 80, 83);
+      return c;
     })();
 
-    function toast(msg) {
-      toastEl.textContent = msg; toastEl.classList.add("show");
-      clearTimeout(toast._t); toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+    // ---- Audio ----
+    var actx = null, soundOn = true;
+    function ac() { try { if (!actx) { var A = window.AudioContext || window.webkitAudioContext; if (A) actx = new A(); } if (actx && actx.state === "suspended") actx.resume(); } catch (e) {} return soundOn ? actx : null; }
+    var SCALE = [523, 587, 659, 784, 880, 1047, 1175];
+    function tone(f, d, v, type, delay, f2) {
+      if (!soundOn || !actx || actx.state !== "running") return;
+      var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
     }
-
-    // Sound
-    function ac() {
-      if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; } }
-      if (audioCtx && audioCtx.state === "suspended") { audioCtx.resume().catch(function () {}); }
-      return audioCtx;
+    function plink() { tone(SCALE[Math.floor(Math.random() * SCALE.length)], 0.35, 0.16, "triangle"); }
+    function noise(d, v, freq, delay) {
+      if (!soundOn || !actx || actx.state !== "running") return;
+      var n = Math.floor(actx.sampleRate * d), buf = actx.createBuffer(1, n, actx.sampleRate), ch = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+      s.buffer = buf; f.type = "bandpass"; f.frequency.value = freq; g.gain.value = v;
+      s.connect(f); f.connect(g); g.connect(actx.destination); s.start(actx.currentTime + (delay || 0));
     }
-    function tone(freq, dur, type, vol, when) {
-      var c = ac(); if (!c || !soundOn) return;
-      var t = c.currentTime + (when || 0);
-      var o = c.createOscillator(), g = c.createGain();
-      o.type = type || "square"; o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
-    }
-    function tick() { tone(900 + randInt(300), 0.05, "square", 0.05); }
-    function winSound() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.22, "triangle", 0.12, i * 0.11); }); }
-    $("soundBtn").addEventListener("click", function () {
-      soundOn = !soundOn; this.textContent = soundOn ? "🔊" : "🔇"; this.setAttribute("aria-pressed", String(!soundOn));
-    });
+    function popper() { noise(0.3, 0.9, 1400); noise(0.5, 0.35, 3500, 0.04); tone(300, 0.08, 0.3, "square", 0, 80); [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.4, 0.12, "triangle", 0.12 + i * 0.09); }); }
+    soundBtn.addEventListener("click", function () { soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.setAttribute("aria-label", soundOn ? "كتم الصوت" : "تشغيل الصوت"); if (soundOn) ac(); });
 
-    function playerName() { return (nameInput.value || "").replace(/\s+/g, " ").trim().slice(0, 20); }
-
-    // Camera
+    // ---- Camera ----
+    var stream = null, cameraOn = false;
     function startCamera() {
       if (cameraOn && stream) return Promise.resolve(true);
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
-      var req = navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false });
-      var timeout = new Promise(function (res) { setTimeout(function () { res(null); }, 15000); });
+      var req;
+      try { req = navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }); } catch (e) { return Promise.resolve(false); }
+      var timeout = new Promise(function (res) { setTimeout(function () { res(null); }, 20000); });
       return Promise.race([req, timeout]).then(function (s) {
         if (!s) { req.then(function (late) { late.getTracks().forEach(function (t) { t.stop(); }); }).catch(function () {}); return false; }
         stream = s; cam.srcObject = s; cam.muted = true; cam.setAttribute("playsinline", "");
         var p = cam.play(); if (p && p.catch) p.catch(function () {});
-        cameraOn = true; stage.classList.add("camera"); modeNote.textContent = "وضع الكاميرا";
-        return true;
+        cameraOn = true; stage.classList.add("camera"); return true;
       }).catch(function () { return false; });
     }
+    function stopCamera() { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; cam.srcObject = null; cameraOn = false; faceSeen = -1e9; stage.classList.remove("camera"); }
 
-    function centerTile(i, smooth) {
-      var t = tiles[i]; if (!t) return;
-      var left = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
-      // offsetLeft is relative to offsetParent; strip is positioned, so it's fine
-      try { strip.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" }); } catch (e) { strip.scrollLeft = left; }
+    // ---- Input state ----
+    var state = "idle", st = 0, W = 360, H = 640, FLOOR = 480, scale = 1, dpr = 1;
+    var face = { x: 180, y: 300, s: 100, roll: 0, mouth: 0, base: 0 }, faceSeen = -1e9, tracker = null, trackState = "off";
+    var devTilt = 0, devSeen = -1e9, keyL = false, keyR = false, padL = false, padR = false, drag = null, tilt = 0, manual = false, usedManual = false;
+    function now() { return performance.now(); }
+    function hasFace() { return cameraOn && now() - faceSeen < 900; }
+    function hasDev() { return now() - devSeen < 1500; }
+    function deadzone(deg, dead, full) { var a = Math.abs(deg); if (a < dead) return 0; return (deg < 0 ? -1 : 1) * Math.min(1, 0.15 + (a - dead) / (full - dead)); }
+
+    // Map a raw (unmirrored) normalized landmark to mirrored stage coordinates under object-fit: cover
+    function mapPt(p) {
+      var vw = cam.videoWidth || 640, vh = cam.videoHeight || 480, k = Math.max(W / vw, H / vh);
+      return { x: (1 - p.x) * vw * k + (W - vw * k) / 2, y: p.y * vh * k + (H - vh * k) / 2 };
     }
-    function setCurrent(i) {
-      tiles.forEach(function (t) { t.classList.remove("cur"); });
-      tiles[i].classList.add("cur");
-      cardEm.textContent = OUTCOMES[i].e;
-      card.classList.remove("tick"); void card.offsetWidth; card.classList.add("tick");
-      centerTile(i, false);
+    // Positive roll = eye on screen-right is lower = head tilted to screen-right
+    function rollOf(lm) {
+      var a = mapPt(lm[33]), b = mapPt(lm[263]);
+      if (a.x > b.x) { var t = a; a = b; b = t; }
+      return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
     }
-
-    function showButtons(state) {
-      startBtn.hidden = state !== "idle";
-      noCamBtn.hidden = state !== "idle";
-      againBtn.hidden = state !== "done";
-      shareBtn.hidden = state !== "done";
-      saveBtn.hidden = state !== "done";
+    function onFace(lm, mouthScore) {
+      if (!lm || lm.length < 300) return;
+      var a = mapPt(lm[234]), b = mapPt(lm[454]), n = mapPt(lm[1]), u = mapPt(lm[13]), l = mapPt(lm[14]);
+      var fw = Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), roll = rollOf(lm);
+      var m = mouthScore === null || mouthScore === undefined ? Math.hypot(u.x - l.x, u.y - l.y) / fw * 3.5 : mouthScore;
+      var fresh = !hasFace();
+      if (fresh) { face.x = n.x; face.y = n.y; face.s = fw; face.roll = roll; face.base = clamp(roll, -6, 6); }
+      face.x += (n.x - face.x) * 0.5; face.y += (n.y - face.y) * 0.5; face.s += (fw - face.s) * 0.2; face.roll += (roll - face.roll) * 0.45;
+      face.mouth = m; faceSeen = now();
     }
-
-    function spin() {
-      if (spinning) return;
-      spinning = true;
-      stage.classList.remove("done"); stage.classList.add("spinning");
-      card.classList.remove("idle", "win");
-      tiles.forEach(function (t) { t.classList.remove("win", "cur"); });
-      showButtons("spin");
-      $("promptSub").textContent = "البطاقة تلف... استنى 👀";
-
-      var n = OUTCOMES.length;
-      var target = randInt(n);
-      if (n > 1 && target === lastResult) { target = (target + 1 + randInt(n - 1)) % n; }
-      var start = randInt(n);
-      var steps = 2 * n + ((target - start) % n + n) % n + randInt(n); // plenty of travel
-      // ensure landing exactly on target
-      steps = steps - (((start + steps) % n + n) % n - target + n) % n;
-      var total = 3400 + randInt(500);
-      var weights = [], sum = 0;
-      for (var k = 1; k <= steps; k++) { var w = Math.pow(k / steps, 2.4) + 0.12; weights.push(w); sum += w; }
-      var elapsed = 0, idx = start;
-      setCurrent(idx);
-      (function next(k) {
-        if (k > steps) { finish(target); return; }
-        var d = total * weights[k - 1] / sum;
-        setTimeout(function () {
-          idx = (idx + 1) % n; setCurrent(idx); tick();
-          next(k + 1);
-        }, d);
-      })(1);
-    }
-
-    function finish(target) {
-      lastResult = target;
-      var o = OUTCOMES[target];
-      setCurrent(target);
-      tiles[target].classList.remove("cur"); tiles[target].classList.add("win");
-      centerTile(target, true);
-      card.classList.add("win");
-      var name = playerName();
-      $("resWho").textContent = name ? name + "، 2027 حيكون عامك:" : "2027 حيكون عامك:";
-      $("resTitle").textContent = o.e + " " + o.t;
-      $("resCap").textContent = o.c;
-      $("promptSub").textContent = "هاي مفاجأتك!";
-      stage.classList.remove("spinning"); stage.classList.add("done");
-      stage.dataset.result = String(target);
-      spinning = false;
-      showButtons("done");
-      winSound();
-      confetti();
-    }
-
-    // Confetti
-    var parts = [], raf = 0;
-    function confetti() {
-      var r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      fx.width = Math.round(r.width * dpr); fx.height = Math.round(r.height * dpr);
-      var ctx = fx.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var colors = ["#ffd966", "#f472b6", "#34d399", "#60a5fa", "#fb923c", "#ffffff", "#a78bfa"];
-      parts = [];
-      for (var i = 0; i < 140; i++) {
-        parts.push({
-          x: r.width / 2 + (Math.random() - .5) * r.width * .3, y: r.height * .3,
-          vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3,
-          s: 5 + Math.random() * 6, c: colors[i % colors.length], a: Math.random() * Math.PI, va: (Math.random() - .5) * .3,
-          shape: i % 5 === 0 ? "c" : "r", life: 0
+    function loadTracker() {
+      if (trackState !== "off") return;
+      trackState = "loading";
+      var timer = setTimeout(function () { if (trackState === "loading") trackState = "slow"; }, 15000);
+      import(MP + "vision_bundle.mjs").then(function (v) {
+        return v.FilesetResolver.forVisionTasks(MP + "wasm").then(function (fs) {
+          var opts = function (d) { return { baseOptions: { modelAssetPath: MODEL, delegate: d }, runningMode: "VIDEO", numFaces: 1, outputFaceBlendshapes: true }; };
+          return v.FaceLandmarker.createFromOptions(fs, opts("GPU")).catch(function () { return v.FaceLandmarker.createFromOptions(fs, opts("CPU")); });
         });
-      }
-      cancelAnimationFrame(raf);
-      var startT = performance.now();
-      (function frame(now) {
-        ctx.clearRect(0, 0, r.width, r.height);
-        var alive = false;
-        parts.forEach(function (p) {
-          p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.a += p.va;
-          if (p.y < r.height + 20) alive = true;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
-          if (p.shape === "c") { ctx.beginPath(); ctx.arc(0, 0, p.s / 2, 0, Math.PI * 2); ctx.fill(); }
-          else ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66);
-          ctx.restore();
-        });
-        if (alive && now - startT < 5000) raf = requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, r.width, r.height);
-      })(startT);
+      }).then(function (t) { clearTimeout(timer); tracker = t; trackState = "ready"; })
+        .catch(function () { clearTimeout(timer); trackState = "failed"; });
     }
-
-    // Share
-    function shareText() {
-      var o = OUTCOMES[lastResult]; if (!o) return "";
-      var name = playerName();
-      var head = name ? name + "، 2027 حيكون عامك: " : "2027 حيكون عامي: ";
-      return head + o.e + " " + o.t + "! جرّب حظك 👇 " + URL_GAME;
-    }
-    function copyText(txt) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return legacyCopy(txt); });
-      }
-      return Promise.resolve(legacyCopy(txt));
-    }
-    function legacyCopy(txt) {
+    var lastDet = 0, lastVT = -1, detErr = 0, detGap = 50;
+    function detect(ts) {
+      if (!tracker || !cameraOn || trackState !== "ready" || ts - lastDet < detGap || cam.readyState < 2 || cam.currentTime === lastVT) return;
+      lastDet = ts; lastVT = cam.currentTime;
       try {
-        var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", "");
-        ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
-        var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
-      } catch (e) { return false; }
+        var t0 = now(), res = tracker.detectForVideo(cam, ts), cost = now() - t0;
+        detGap = clamp(cost * 2, 50, 160);
+        detErr = 0;
+        var lm = res.faceLandmarks && res.faceLandmarks[0];
+        if (lm) {
+          var jaw = null, bs = res.faceBlendshapes && res.faceBlendshapes[0] && res.faceBlendshapes[0].categories;
+          if (bs) for (var i = 0; i < bs.length; i++) if (bs[i].categoryName === "jawOpen") { jaw = bs[i].score; break; }
+          onFace(lm, jaw);
+        }
+      } catch (e) { if (++detErr > 8) trackState = "failed"; }
     }
-    shareBtn.addEventListener("click", function () {
-      var txt = shareText(); if (!txt) return;
-      if (navigator.share) {
-        navigator.share({ title: "ماذا ينتظرني في 2027؟", text: txt }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          copyText(txt).then(function (ok) { toast(ok ? "تم نسخ النتيجة والرابط ✅" : "انسخ الرابط: " + URL_GAME); });
-        });
-      } else {
-        copyText(txt).then(function (ok) { toast(ok ? "تم نسخ النتيجة والرابط ✅" : "انسخ الرابط: " + URL_GAME); });
-      }
+
+    // ---- Phone tilt ----
+    function onOrient(e) {
+      if (e.gamma === null || e.gamma === undefined) return;
+      var ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0, v = e.gamma;
+      if (ang === 90) v = e.beta || 0; else if (ang === 270 || ang === -90) v = -(e.beta || 0);
+      devTilt = v; devSeen = now();
+    }
+    var needsPerm = typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function";
+    var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.userAgent.indexOf("Mac") > -1 && navigator.maxTouchPoints > 1);
+    var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    window.addEventListener("deviceorientation", onOrient);
+    tiltBtn.addEventListener("click", function () {
+      DeviceOrientationEvent.requestPermission().then(function (r) {
+        tiltBtn.hidden = true; needsPerm = false;
+        if (r === "granted") { window.removeEventListener("deviceorientation", onOrient); window.addEventListener("deviceorientation", onOrient); toast("ميّل الهاتف يمين ويسار"); }
+        else toast("ما تفعّلش الميل، استعمل الأزرار أو السحب");
+      }).catch(function () { tiltBtn.hidden = true; needsPerm = false; toast("استعمل الأزرار أو السحب"); });
     });
 
-    // Save snapshot
-    function rr(ctx, x, y, w, h, r) {
-      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    // ---- Touch / buttons / keys ----
+    cv.addEventListener("pointerdown", function (e) {
+      if (state === "ready") { if (st > 0.5) swing(); return; }
+      if (state !== "swing" && state !== "fly") return;
+      drag = { x0: e.clientX, v: 0, id: e.pointerId };
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    cv.addEventListener("pointermove", function (e) { if (drag && drag.id === e.pointerId) { var d = (e.clientX - drag.x0) / (stage.clientWidth * 0.18); drag.v = Math.abs(d) < 0.12 ? 0 : clamp(d, -1, 1); if (drag.v) usedManual = true; } });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
+    function bindPad(id, left) {
+      var el = $(id), set = function (on) { if (left) padL = on; else padR = on; el.classList.toggle("on", on); };
+      el.addEventListener("pointerdown", function (e) { e.preventDefault(); set(true); try { el.setPointerCapture(e.pointerId); } catch (err) {} });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { el.addEventListener(n, function () { set(false); }); });
+      el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     }
-    function drawCover(ctx, v, W, H) {
-      var vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) return false;
-      var s = Math.max(W / vw, H / vh), dw = vw * s, dh = vh * s;
-      ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1);
-      ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
-      ctx.restore(); return true;
+    bindPad("padL", true); bindPad("padR", false);
+    function onKey(e, on) {
+      if (state === "idle") return;
+      if (e.key === "ArrowLeft") { keyL = on; e.preventDefault(); }
+      else if (e.key === "ArrowRight") { keyR = on; e.preventDefault(); }
+      else if (on && (e.key === " " || e.key === "Enter") && state === "ready" && e.target.tagName !== "BUTTON") { e.preventDefault(); swing(); }
     }
-    function saveImage() {
-      var idx = lastResult; if (idx < 0) return;
-      var o = OUTCOMES[idx];
-      var W = 720, H = 1280, c = document.createElement("canvas"); c.width = W; c.height = H;
-      var ctx = c.getContext("2d");
-      var drewCam = false;
-      if (cameraOn && cam.readyState >= 2) { try { drewCam = drawCover(ctx, cam, W, H); } catch (e) { drewCam = false; } }
-      if (!drewCam) {
-        var g = ctx.createLinearGradient(0, 0, W * .3, H);
-        g.addColorStop(0, "#2a1664"); g.addColorStop(.45, "#1a0f3d"); g.addColorStop(1, "#0b0720");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-        var rg = ctx.createRadialGradient(W / 2, H * .18, 10, W / 2, H * .18, W * .5);
-        rg.addColorStop(0, "rgba(255,214,102,.35)"); rg.addColorStop(1, "rgba(255,214,102,0)");
-        ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-        ctx.font = "44px sans-serif"; ctx.textAlign = "center";
-        for (var k = 0; k < 14; k++) { ctx.globalAlpha = .5; ctx.fillText(OUTCOMES[(k * 7 + idx) % OUTCOMES.length].e, 40 + ((k * 173) % (W - 80)), 120 + ((k * 311) % (H - 400))); }
-        ctx.globalAlpha = 1;
+    window.addEventListener("keydown", function (e) { onKey(e, true); });
+    window.addEventListener("keyup", function (e) { onKey(e, false); });
+    window.addEventListener("blur", function () { keyL = keyR = padL = padR = false; drag = null; });
+    function source() { return hasFace() ? "face" : hasDev() ? "device" : "manual"; }
+    function readTilt() {
+      var k = ((keyR || padR) ? 1 : 0) - ((keyL || padL) ? 1 : 0);
+      manual = true;
+      if (k) return k;
+      if (drag && drag.v) return drag.v;
+      manual = false;
+      if (hasFace()) return deadzone(face.roll - face.base * 0.5, 5, 20);
+      if (hasDev()) return deadzone(devTilt, 5, 25);
+      return 0;
+    }
+
+    // ---- Game state ----
+    var ball, off = START_OFF, settle = 0, result = -1, rx = 180, ry = 300, rs = 120, conf = [], ribs = [], nextBurst = 0, clock = 0, sawFace = false, hitDone = false;
+    function resize() {
+      var cw = stage.clientWidth || 360, ch = stage.clientHeight || 640;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      scale = Math.min(cw / 360, ch / 600);
+      W = cw / scale; H = ch / scale;
+      cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+      var f = H - Math.max(135, H * 0.21);
+      if (ball) { ball.y += f - FLOOR; ball.floor = f; }
+      FLOOR = f;
+    }
+    var OX = function () { return (W - WW) / 2; };
+    window.addEventListener("resize", resize);
+
+    function setUI() {
+      var on = state !== "idle";
+      intro.hidden = on; soundBtn.hidden = !on; exitBtn.hidden = !on;
+      if (state !== "result") resultEl.hidden = true;
+      if (state !== "fly" && state !== "swing") pads.hidden = true;
+      if (!on || state === "result") hint.textContent = "";
+    }
+    function setHint(t) { if (hint.textContent !== t) hint.textContent = t; }
+    function placeHint() { hint.style.bottom = ((H - FLOOR) * scale - 52) + "px"; }
+    function newRound() {
+      resize(); placeHint();
+      ball = newBall(FLOOR); off = START_OFF; settle = 0; result = -1; conf = []; ribs = []; tilt = 0; hitDone = false; sawFace = false;
+      keyL = keyR = padL = padR = false; drag = null; $("padL").classList.remove("on"); $("padR").classList.remove("on");
+      if (hasFace()) face.base = clamp(face.roll, -6, 6);
+      state = "ready"; st = 0; setUI();
+    }
+    function swing() { if (state !== "ready") return; state = "swing"; st = 0; setHint(""); }
+
+    function confetti(power) {
+      var cols = ["#3df5b0", "#ffe45c", "#ffffff", "#7dff6a", "#ffd23f", "#5cf2e0"];
+      var n = Math.round(90 * power);
+      for (var i = 0; i < n; i++) {
+        var a = -Math.PI / 2 + (Math.random() - 0.5) * 3.4, s = 180 + Math.random() * 420;
+        conf.push({ x: rx + (Math.random() - 0.5) * 40, y: ry - 60, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 80, r: Math.random() * 6, vr: (Math.random() - 0.5) * 14, l: 5 + Math.random() * 8, c: cols[i % cols.length], life: 3.5 });
       }
-      var sh = ctx.createLinearGradient(0, 0, 0, H);
-      sh.addColorStop(0, "rgba(0,0,0,.45)"); sh.addColorStop(.22, "rgba(0,0,0,0)"); sh.addColorStop(.55, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.55)");
-      ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H);
+      var m = Math.round(5 * power) + 1;
+      for (i = 0; i < m; i++) ribs.push({ x: Math.random() * W, y: 40 + Math.random() * H * 0.5, ph: Math.random() * 6, amp: 25 + Math.random() * 45, fr: 1.5 + Math.random() * 2, dir: Math.random() * 6.28, len: 90 + Math.random() * 110, c: i % 2 ? "#ffe45c" : "#3df5b0", t: 0, life: 2.6 + Math.random() });
+    }
+    function lock() {
+      result = ball.inside; state = "result"; st = 0; nextBurst = 0.55; setUI();
+      $("resText").textContent = OUTCOMES[result].t + ". " + OUTCOMES[result].c;
+    }
+    function target() {
+      var s, x, y;
+      if (hasFace()) { s = clamp(face.s * 0.72, 100, 150); x = face.x; y = face.y; }
+      else { s = 140; x = W / 2; y = (titleY() + FLOOR - DEPTH) / 2 - 20; }
+      x = clamp(x, s / 2 + 4, W - s / 2 - 4); y = clamp(y, titleY() + s / 2 + 20, FLOOR - DEPTH - s / 2 - 70);
+      return { x: x, y: y, s: s };
+    }
+    function titleY() { return Math.max(78, H * 0.13); }
 
-      ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      // title
-      ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = 12;
-      ctx.font = "900 52px Cairo, sans-serif"; ctx.fillText("سيكون عام 2027", W / 2, H * 0.065, W - 60);
-      ctx.fillText("الخاص بك..", W / 2, H * 0.118, W - 60);
-      ctx.shadowBlur = 0;
-
-      // card
-      var cw = W * .34, ch = cw * 1.08, cx = (W - cw) / 2, cy = H * .21;
-      ctx.save(); ctx.shadowColor = "rgba(255,217,102,.8)"; ctx.shadowBlur = 40;
-      rr(ctx, cx, cy, cw, ch, cw * .22); ctx.fillStyle = "#f8f4ff"; ctx.fill(); ctx.restore();
-      ctx.lineWidth = 8; ctx.strokeStyle = "#ffd966"; rr(ctx, cx, cy, cw, ch, cw * .22); ctx.stroke();
-      ctx.font = "150px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji', sans-serif";
-      ctx.fillText(o.e, W / 2, cy + ch / 2 + 8);
-
-      // result
-      var name = playerName();
-      ctx.fillStyle = "#ffe9a8"; ctx.font = "800 30px Cairo, sans-serif";
-      ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 8;
-      ctx.fillText(name ? name + "، 2027 حيكون عامك:" : "2027 حيكون عامك:", W / 2, H * .575);
-      var label = o.e + " " + o.t;
-      ctx.font = "900 50px Cairo, sans-serif";
-      var tw = Math.min(W - 60, ctx.measureText(label).width + 70);
-      ctx.shadowBlur = 0;
-      var tg = ctx.createLinearGradient(0, H * .59, 0, H * .66);
-      tg.addColorStop(0, "#ffe08a"); tg.addColorStop(1, "#f0b93a");
-      rr(ctx, (W - tw) / 2, H * .595, tw, 86, 22); ctx.fillStyle = tg; ctx.fill();
-      ctx.fillStyle = "#1b1200"; ctx.fillText(label, W / 2, H * .595 + 46, tw - 30);
-      ctx.fillStyle = "#fff"; ctx.font = "800 32px Cairo, sans-serif";
-      ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 8;
-      ctx.fillText(o.c, W / 2, H * .71, W - 60);
-      ctx.shadowBlur = 0;
-
-      // wood + tiles around result
-      var wy = H * .75;
-      var wg = ctx.createLinearGradient(0, wy, 0, H);
-      wg.addColorStop(0, "#f2b45c"); wg.addColorStop(.45, "#d98f3a"); wg.addColorStop(1, "#b86f24");
-      ctx.fillStyle = wg; ctx.fillRect(0, wy, W, H - wy);
-      ctx.fillStyle = "rgba(255,226,160,.8)"; ctx.fillRect(0, wy, W, 5);
-      var count = 7, tw2 = 78, gap = 16, totalW = count * tw2 + (count - 1) * gap, sx = (W - totalW) / 2;
-      for (var j = 0; j < count; j++) {
-        var oi = ((idx - 3 + j) % OUTCOMES.length + OUTCOMES.length) % OUTCOMES.length;
-        var x = sx + j * (tw2 + gap), y = H * .80, isWin = j === 3;
-        var size = isWin ? tw2 * 1.22 : tw2, ox = x - (size - tw2) / 2, oy = y - (size - tw2) / 2 - (isWin ? 18 : 0);
-        ctx.fillStyle = "#f08a1d"; rr(ctx, x + tw2 * .2, y + tw2 + 4, tw2 * .6, 26, 5); ctx.fill();
-        rr(ctx, ox, oy, size, size, 16); ctx.fillStyle = "rgba(255,255,255,.94)"; ctx.fill();
-        ctx.lineWidth = isWin ? 6 : 3; ctx.strokeStyle = isWin ? "#ffd966" : "#fff"; ctx.stroke();
-        ctx.font = (isWin ? 62 : 48) + "px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji', sans-serif";
-        ctx.fillText(OUTCOMES[oi].e, ox + size / 2, oy + size / 2 + 4);
+    var acc = 0, lastSnd = 0, mouthArm = false;
+    function update(dt) {
+      clock += dt; st += dt;
+      if (state === "ready") {
+        var f = hasFace(); if (f) sawFace = true;
+        if (f && face.mouth < 0.3) mouthArm = true;
+        if (f && mouthArm && st > 1.2 && face.mouth > 0.4) swing();
+        var limit = 5; if (cameraOn && !sawFace && trackState === "loading") limit = 7;
+        if (state === "ready" && st > limit) swing();
+        if (state === "ready") setHint(sawFace ? "افتح فمك 😮 أو المس الشاشة للضربة" : "المس الشاشة للضربة ⛳");
       }
-      ctx.fillStyle = "rgba(60,30,0,.85)"; ctx.font = "800 26px Cairo, sans-serif";
-      ctx.fillText("alaadin32.com/2027  ·  ماذا ينتظرني في 2027؟", W / 2, H * .955);
+      if (state === "ready" || state === "swing" || state === "fly") tilt += (readTilt() - tilt) * Math.min(1, dt * 12);
+      if (state === "swing" && st >= 0.28) {
+        launch(ball, Math.random); tone(900, 0.06, 0.25, "square", 0, 300); noise(0.06, 0.5, 2500);
+        state = "fly"; st = 0; acc = 0; mouthArm = false;
+      }
+      if (state === "fly" || state === "result") {
+        if (state === "fly") off = START_OFF * (1 - ease((st - 0.1) / 0.9));
+        acc += dt;
+        while (acc >= 1 / 240) { acc -= 1 / 240; stepBall(ball, state === "fly" ? tilt : 0, 1 / 240, Math.random); }
+        if (ball.hit > 150 && clock - lastSnd > 0.08) { plink(); lastSnd = clock; }
+        ball.hit = 0;
+      }
+      if (state === "fly") {
+        var src = source();
+        if (ball.inside >= 0) {
+          settle += dt; setHint(""); pads.hidden = true;
+          if (settle > 1.5) lock();
+        } else {
+          pads.hidden = src === "face" && !usedManual;
+          tiltBtn.hidden = !(needsPerm && isIOS && !hasDev());
+          setHint(src === "face" ? (st < 4 ? "ميّل راسك يمين ويسار" : "") : src === "device" ? "ميّل الهاتف أو استعمل الأسهم" : coarse ? "اسحب أو اضغط الأسهم" : "استعمل الأسهم أو السحب");
+        }
+      }
+      if (state === "result") {
+        var T = target();
+        if (st <= dt + 1e-6) { rx = T.x; ry = T.y; rs = T.s; }
+        var k = Math.min(1, dt * 8); rx += (T.x - rx) * k; ry += (T.y - ry) * k; rs += (T.s - rs) * k;
+        if (st >= nextBurst) { if (nextBurst < 1) popper(); confetti(nextBurst < 1 ? 1.2 : 0.6); nextBurst = st + 2.6; }
+        if (st > 2 && resultEl.hidden) resultEl.hidden = false;
+        var i;
+        for (i = conf.length - 1; i >= 0; i--) { var p = conf[i]; p.vx *= (1 - 1.8 * dt); p.vy = p.vy * (1 - 1.8 * dt) + 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.life -= dt; if (p.life < 0) conf.splice(i, 1); }
+        for (i = ribs.length - 1; i >= 0; i--) { ribs[i].t += dt; ribs[i].y += 60 * dt; if (ribs[i].t > ribs[i].life) ribs.splice(i, 1); }
+      }
+    }
 
+    // ---- Drawing ----
+    function coursePath(g) {
+      var top = FLOOR - DEPTH, r = 8, x0 = START_OFF - 360 - 400;
+      g.beginPath();
+      g.moveTo(x0, FLOOR - PLAT); g.lineTo(SIDE, FLOOR - PLAT);
+      for (var i = 0; i < N; i++) {
+        var L = SIDE + i * PITCH, Rr = L + GAP;
+        g.lineTo(L, FLOOR - r); g.quadraticCurveTo(L, FLOOR, L + r, FLOOR);
+        g.lineTo(Rr - r, FLOOR); g.quadraticCurveTo(Rr, FLOOR, Rr, FLOOR - r);
+        if (i < N - 1) { g.lineTo(Rr, top); g.lineTo(Rr + DIV, top); } else { g.lineTo(Rr, FLOOR - WALL); g.lineTo(WW, FLOOR - WALL); }
+      }
+      g.lineTo(WW, H + 20); g.lineTo(x0, H + 20); g.closePath();
+    }
+    var courseCache = null, cacheKey = "";
+    function course() {
+      var key = FLOOR + "x" + H + "x" + dpr;
+      if (key === cacheKey) return courseCache;
+      // cut out below the platform so only a slab remains
+      var S = 2, x0 = -180, y0 = FLOOR - PLAT - 12, w = WW - x0, h = H - y0;
+      var c = mk(w * S, h * S), g = c.getContext("2d");
+      g.scale(S, S); g.translate(-x0, -y0);
+      coursePath(g); g.save(); g.clip();
+      g.drawImage(wood, -320, y0, 700, Math.max(460, h));
+      g.lineWidth = 4; g.strokeStyle = "rgba(140,75,20,.45)"; coursePath(g); g.stroke();
+      g.restore();
+      g.clearRect(x0 - 5, FLOOR - PLAT + 18, -x0 + 5 + 0.01, h);
+      g.fillStyle = "rgba(140,75,20,.4)"; g.fillRect(x0, FLOOR - PLAT + 16, -x0, 2);
+      courseCache = c; cacheKey = key; return c;
+    }
+    function text(g, s, x, y, size, maxW, fill) {
+      g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+      g.font = "800 " + size + "px Cairo, Tahoma, sans-serif";
+      var w = g.measureText(s).width; if (w > maxW) { size = size * maxW / w; g.font = "800 " + size + "px Cairo, Tahoma, sans-serif"; }
+      g.lineWidth = Math.max(3, size * 0.2); g.strokeStyle = "rgba(0,0,0,.9)"; g.strokeText(s, x, y);
+      g.fillStyle = fill || "#fff"; g.fillText(s, x, y);
+    }
+    function club(g) {
+      var L = 96, k = state === "swing" ? Math.pow(clamp(st / 0.28, 0, 1), 2) : state === "fly" ? 1 : 0;
+      var piv = { x: -60 + 8 * k, y: FLOOR - PLAT - 92 - 20 * k };
+      var ang = k === 0 ? 1.0 + Math.sin(clock * 3) * 0.18 : state === "swing" ? 1.1 + (0.25 - 1.1) * k : 0.25 - 0.45 * ease(st / 0.2);
+      g.save(); g.translate(piv.x, piv.y); g.rotate(ang);
+      g.lineCap = "round";
+      g.strokeStyle = "#222"; g.lineWidth = 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, L); g.stroke();
+      g.strokeStyle = "#dfe4ea"; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 22); g.lineTo(0, L); g.stroke();
+      g.strokeStyle = "#333"; g.lineWidth = 7; g.beginPath(); g.moveTo(0, -2); g.lineTo(0, 22); g.stroke();
+      g.beginPath(); g.moveTo(-22, L - 12); g.quadraticCurveTo(-26, L + 6, -14, L + 8); g.lineTo(16, L + 8); g.quadraticCurveTo(22, L + 6, 16, L); g.lineTo(2, L - 6); g.closePath();
+      g.fillStyle = "#e8edf2"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#222"; g.stroke();
+      g.restore();
+    }
+    function draw(g, forSave) {
+      g.direction = "ltr"; g.lineCap = "butt";
+      
+      g.save(); g.translate(OX() + off, 0);
+      icons.forEach(function (ic, i) { var s = 42; g.drawImage(ic, slotX(i) - s / 2, FLOOR - 10 - s, s, s); });
+      var c = course(), y0 = FLOOR - PLAT - 12;
+      g.drawImage(c, -180, y0, WW + 180, H - y0);
+      if (OX() > 0.5) { g.fillStyle = "#8a5a25"; g.fillRect(WW, FLOOR, OX() + 2, H); if (off < 2) g.fillRect(-OX() - 2 - off, FLOOR, OX() + 2 + off, H); }
+      if (off > 1) club(g);
+      var bx = ball.x, by = ball.y;
+      g.save(); g.translate(bx, by); g.rotate(ball.a);
+      g.drawImage(ballSpr, -R - 1, -R - 1, 2 * R + 2, 2 * R + 2); g.restore();
+      var sh = g.createRadialGradient(bx - 6, by - 7, 0, bx - 6, by - 7, 8); sh.addColorStop(0, "rgba(255,255,255,.55)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = sh; g.fillRect(bx - 16, by - 16, 20, 20);
+      g.restore();
+      if (state === "idle") return;
+
+      // confetti behind the icon
+      ribs.forEach(function (r) {
+        var p = r.t / r.life, head = Math.min(1, r.t / 0.8) * 30, tail = Math.max(0, (p - 0.35) / 0.65 * 30);
+        g.strokeStyle = r.c; g.lineWidth = 3; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath();
+        var cs = Math.cos(r.dir), sn = Math.sin(r.dir), first = true;
+        for (var i = Math.floor(tail); i <= head; i++) { var u = (i / 30 - 0.5) * r.len * 1.6, v = Math.sin(i / 30 * r.fr * 6.28 + r.ph + r.t * 2) * r.amp * 0.6, xx = r.x + u * cs - v * sn, yy = r.y + u * sn + v * cs; if (first) { g.moveTo(xx, yy); first = false; } else g.lineTo(xx, yy); }
+        g.stroke();
+      });
+      conf.forEach(function (p) { g.save(); g.globalAlpha = Math.min(1, p.life); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; var w = p.l * (0.4 + Math.abs(Math.sin(p.r * 1.3)) * 0.6); g.fillRect(-w / 2, -1.8, w, 3.6); g.restore(); });
+      text(g, TITLE, W / 2, titleY(), 23, W - 36);
+
+      if (state === "result") {
+        var t = ease(st / 0.8), pop = st < 1.1 ? 1 + Math.sin(clamp((st - 0.4) / 0.7, 0, 1) * Math.PI) * 0.18 : 1 + Math.sin(st * 3) * 0.025;
+        var sx = OX() + slotX(result), sy = FLOOR - 31;
+        var x = sx + (rx - sx) * t, y = sy + (ry - sy) * t + Math.sin(st * 2.4) * 3 * t, s = (42 + (rs - 42) * t) * pop;
+        var gl = g.createRadialGradient(x, y, 4, x, y, s * 0.85); gl.addColorStop(0, "rgba(255,236,150," + 0.75 * t + ")"); gl.addColorStop(1, "rgba(255,210,90,0)");
+        g.fillStyle = gl; g.fillRect(x - s, y - s, 2 * s, 2 * s);
+        g.save(); g.translate(x, y); g.rotate(hasFace() ? face.roll * Math.PI / 180 * 0.6 * t : 0);
+        g.drawImage(icons[result], -s / 2, -s / 2, s, s); g.restore();
+        if (st > 0.9 || forSave) {
+          var o = OUTCOMES[result], cx = clamp(rx, 140, W - 140);
+          text(g, o.t, cx, ry + rs / 2 + 16, 24, 270, "#ffe066");
+          text(g, o.c, cx, ry + rs / 2 + 44, 16, 270);
+        }
+      }
+      if (forSave) text(g, "alaadin32.com/2027", W / 2, H - 40, 17, 300);
+    }
+    var last = 0;
+    function frame(ts) {
+      var dt = Math.min(0.1, Math.max(0, (ts - last) / 1000)); last = ts;
+      if (state !== "idle") detect(ts);
+      update(dt);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+      draw(ctx, false);
+      requestAnimationFrame(frame);
+    }
+
+    // ---- Share / save ----
+    function shareText() { var o = OUTCOMES[result]; return o ? "2027 حيكون عامي: " + (result === 5 ? "🤵👰" : o.e) + " " + o.t + "! جرّب حظك 👇 " + URL_GAME : ""; }
+    function legacyCopy(txt) { try { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); ta.remove(); return ok; } catch (e) { return false; } }
+    function copyShare(txt) {
+      var done = function (ok) { toast(ok ? "تم نسخ النتيجة، الصقها وين تبي 📋" : txt); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(legacyCopy(txt)); });
+      else done(legacyCopy(txt));
+    }
+    $("shareBtn").addEventListener("click", function () {
+      var txt = shareText(); if (!txt) return;
+      if (navigator.share) navigator.share({ title: "ماذا ينتظرني في 2027؟", text: txt }).catch(function (err) { if (!err || err.name !== "AbortError") copyShare(txt); });
+      else copyShare(txt);
+    });
+    $("saveBtn").addEventListener("click", function () {
+      var k = 2, c = mk(Math.round(W * k), Math.round(H * k)), g = c.getContext("2d"); g.scale(k, k);
+      var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#3b1d7a"); bg.addColorStop(0.55, "#1a0f3d"); bg.addColorStop(1, "#0b0720");
+      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      if (cameraOn && cam.videoWidth) {
+        var vw = cam.videoWidth, vh = cam.videoHeight, z = Math.max(W / vw, H / vh);
+        g.save(); g.translate(W, 0); g.scale(-1, 1); g.drawImage(cam, (W - vw * z) / 2, (H - vh * z) / 2, vw * z, vh * z); g.restore();
+      }
+      draw(g, true);
       var done = function (blob) {
         if (!blob) { toast("ما قدرناش نحفظ الصورة"); return; }
         var url = URL.createObjectURL(blob);
-        var isiOS = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.userAgent.indexOf("Mac") > -1 && "ontouchend" in document);
+        var isiOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.userAgent.indexOf("Mac") > -1 && navigator.maxTouchPoints > 1);
+        var inApp = /FBAN|FBAV|Instagram|musical_ly|Bytedance|TikTok|Snapchat|Line\//i.test(navigator.userAgent);
         var a = document.createElement("a");
-        if (!isiOS && "download" in a) {
-          a.href = url; a.download = "2027-alaadin.png"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          toast("تم حفظ الصورة 📸");
-          setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-        } else {
+        if (!isiOS && !inApp && "download" in a) { a.href = url; a.download = "2027-alaadin.png"; document.body.appendChild(a); a.click(); a.remove(); toast("تم حفظ الصورة 📸"); setTimeout(function () { URL.revokeObjectURL(url); }, 10000); }
+        else {
           var v = document.createElement("div"); v.className = "saved-view";
           v.innerHTML = '<img alt="نتيجة 2027"><p>اضغط مطوّلاً على الصورة واختر «حفظ في الصور»</p><button type="button">إغلاق</button>';
-          v.querySelector("img").src = url;
-          v.querySelector("button").onclick = function () { v.remove(); URL.revokeObjectURL(url); };
+          v.querySelector("img").src = url; v.querySelector("button").onclick = function () { v.remove(); URL.revokeObjectURL(url); };
           document.body.appendChild(v);
         }
       };
       try { c.toBlob(done, "image/png"); } catch (e) { toast("ما قدرناش نحفظ الصورة"); }
-    }
-    saveBtn.addEventListener("click", saveImage);
+    });
 
-    function begin(useCam) {
-      if (spinning) return;
-      ac();
-      startBtn.disabled = true; noCamBtn.disabled = true;
-      var go = function () { startBtn.disabled = false; noCamBtn.disabled = false; spin(); };
-      if (useCam && !cameraOn) {
-        startBtn.textContent = "جاري فتح الكاميرا...";
-        startCamera().then(function (ok) {
-          startBtn.textContent = "ابدأ 🎲";
-          if (!ok) { modeNote.textContent = "وضع بدون كاميرا"; toast("الكاميرا مش متاحة، بنكمل بدونها 🙂"); }
-          go();
-        });
-      } else go();
-    }
-    startBtn.addEventListener("click", function () { begin(true); });
-    noCamBtn.addEventListener("click", function () { if (!cameraOn) modeNote.textContent = "وضع بدون كاميرا"; begin(false); });
-    againBtn.addEventListener("click", function () { ac(); spin(); });
-    nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); nameInput.blur(); } });
+    function enter() { stage.classList.add("full"); document.body.classList.add("playing"); if (document.activeElement) document.activeElement.blur(); mouthArm = false; newRound(); }
+    startBtn.addEventListener("click", function () {
+      ac(); startBtn.disabled = noCamBtn.disabled = true; startBtn.textContent = "جاري فتح الكاميرا...";
+      startCamera().then(function (ok) {
+        startBtn.disabled = noCamBtn.disabled = false; startBtn.textContent = "ابدأ";
+        enter();
+        if (ok) loadTracker(); else toast("الكاميرا مش متاحة، بنكمل بدونها 🙂");
+      });
+    });
+    noCamBtn.addEventListener("click", function () { ac(); enter(); });
+    $("againBtn").addEventListener("click", function () { ac(); this.blur(); mouthArm = false; usedManual = false; newRound(); });
+    function leave() { stopCamera(); state = "idle"; stage.classList.remove("full"); document.body.classList.remove("playing"); conf = []; ribs = []; resize(); ball = newBall(FLOOR); off = START_OFF; setUI(); }
+    exitBtn.addEventListener("click", leave);
+    window.addEventListener("pagehide", function () { if (state !== "idle") leave(); });
 
-    modeNote.textContent = (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? "اضغط ابدأ للكاميرا" : "وضع بدون كاميرا";
-    showButtons("idle");
-    window.addEventListener("pagehide", function () { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); });
-
-    // expose for testing
-    window.__g2027 = { outcomes: OUTCOMES, shareText: shareText, result: function () { return lastResult; } };
+    resize(); ball = newBall(FLOOR); requestAnimationFrame(frame);
+    window.__g2027 = {
+      outcomes: OUTCOMES, shareText: shareText, rollOf: rollOf, onFace: onFace,
+      info: function () { return { state: state, st: st, x: ball.x, y: ball.y, vx: ball.vx, bounces: ball.bounces, inside: ball.inside, off: off, tilt: tilt, src: source(), tracker: trackState, result: result, confetti: conf.length, camera: cameraOn, roll: face.roll, fx: face.x, fy: face.y, mouth: face.mouth, H: H, floor: FLOOR }; }
+    };
   })();
   </script>
 </body>
