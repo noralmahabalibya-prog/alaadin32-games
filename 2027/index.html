@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ماذا ينتظرني في 2027؟ | لعبة توقعات 2027 - علاء الدين</title>
+  <meta name="description" content="لعبة ماذا ينتظرني في 2027؟ من علاء الدين: شغّل الكاميرا زي الفلتر، وشوف شنو مخبّي لك عام 2027 من بين أكثر من 24 مفاجأة مضحكة، وشارك نتيجتك مع أصحابك. مجانية وبدون تسجيل." />
+  <link rel="canonical" href="https://alaadin32.com/2027/" />
+  <meta property="og:title" content="ماذا ينتظرني في 2027؟ | لعبة توقعات 2027 - علاء الدين" />
+  <meta property="og:description" content="شغّل الكاميرا وشوف شنو مخبّي لك عام 2027: زواج، فلوس، سفر، سيارة جديدة ولا شي ثاني؟ جرّب حظك وشارك النتيجة." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alaadin32.com/2027/" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="ألعاب علاء الدين" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#1a0f3d" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <meta name="google-adsense-account" content="ca-pub-4076141834850898" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4076141834850898"
+       crossorigin="anonymous"></script>
+  <style>
+    .g-wrap { padding-top: 14px; }
+    .stage {
+      position: relative; width: min(440px, 100%); margin: 0 auto; aspect-ratio: 9 / 16;
+      max-height: calc(100dvh - 24px); min-height: 560px;
+      border-radius: 26px; overflow: hidden; isolation: isolate;
+      border: 1.5px solid rgba(240, 194, 75, .45); box-shadow: 0 22px 50px rgba(0,0,0,.55);
+      background: #120a2e; color: #fff; user-select: none; -webkit-user-select: none;
+    }
+    .stage { min-height: 0; }
+    /* Short phones: tighten the site header so the whole stage fits on the first screen */
+    @media (max-height: 720px) {
+      .topbar { padding-top: 8px; padding-bottom: 2px; }
+      .site-nav { padding-top: 4px; padding-bottom: 0; }
+      .g-wrap { padding-top: 8px; }
+    }
+    .bg, .cam { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bg {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 214, 102, .35), transparent 38%),
+        radial-gradient(circle at 15% 80%, rgba(236, 72, 153, .35), transparent 45%),
+        radial-gradient(circle at 85% 70%, rgba(56, 189, 248, .3), transparent 45%),
+        linear-gradient(170deg, #2a1664 0%, #1a0f3d 45%, #0b0720 100%);
+      overflow: hidden;
+    }
+    .bg i {
+      position: absolute; font-style: normal; opacity: .55; filter: drop-shadow(0 0 8px rgba(255,255,255,.25));
+      animation: floaty linear infinite; bottom: -12%;
+    }
+    @keyframes floaty { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-125vh) rotate(360deg); } }
+    .bg .stars { position: absolute; inset: 0; background-image:
+      radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 72% 12%, #ffe9a8, transparent),
+      radial-gradient(1px 1px at 42% 36%, #fff, transparent), radial-gradient(2px 2px at 88% 42%, #fff, transparent),
+      radial-gradient(1px 1px at 28% 62%, #ffe9a8, transparent), radial-gradient(1.5px 1.5px at 62% 78%, #fff, transparent),
+      radial-gradient(1px 1px at 8% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 92% 90%, #ffe9a8, transparent);
+      animation: twinkle 2.4s ease-in-out infinite alternate; }
+    @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+    .cam { object-fit: cover; transform: scaleX(-1); display: none; background: #000; }
+    .stage.camera .cam { display: block; }
+    .stage.camera .bg { display: none; }
+    .shade { position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+    .stage:not(.camera) .shade { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, transparent 25%, transparent 60%, rgba(0,0,0,.35) 100%); }
+
+    .prompt {
+      position: absolute; top: 4.5%; left: 4%; right: 4%; margin: 0; text-align: center;
+      font-size: clamp(22px, 6.6vw, 30px); font-weight: 900; line-height: 1.35; color: #fff;
+      text-shadow: 0 2px 0 rgba(0,0,0,.55), 0 0 14px rgba(0,0,0,.6);
+    }
+    .prompt small { display: block; font-size: .55em; color: #ffd966; font-weight: 800; letter-spacing: .5px; }
+
+    .card-zone { position: absolute; top: 21%; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+    .card {
+      width: 34%; aspect-ratio: 1 / 1.08; border-radius: 22%;
+      display: grid; place-items: center; position: relative;
+      background: linear-gradient(160deg, #ffffff, #f3ecff);
+      border: 3px solid rgba(255,255,255,.9);
+      box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 -6px 0 rgba(120, 80, 200, .18);
+      transition: transform .12s ease;
+    }
+    .card .em { font-size: clamp(44px, 15vw, 70px); line-height: 1; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji", sans-serif; }
+    .card.tick { animation: cardTick .12s ease; }
+    @keyframes cardTick { 0% { transform: translateY(-8%) scale(.94); } 100% { transform: none; } }
+    .card.idle .em { animation: bob 1.8s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
+    .stage.spinning .card { box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 4px rgba(255, 217, 102, .55); }
+    .card.win { animation: pop .7s cubic-bezier(.2, 1.6, .4, 1); border-color: #ffd966; box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 5px #ffd966, 0 0 40px rgba(255, 217, 102, .8); }
+    @keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1.06); } }
+
+    .result {
+      position: absolute; top: 56%; left: 5%; right: 5%; text-align: center;
+      opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .35s ease, transform .35s ease; pointer-events: none;
+    }
+    .stage.done .result { opacity: 1; transform: none; }
+    .result .who { font-weight: 800; font-size: clamp(14px, 3.8vw, 17px); color: #ffe9a8; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+    .result .title {
+      display: inline-block; max-width: 100%; margin-top: 4px; padding: 4px 18px; border-radius: 16px;
+      font-weight: 900; font-size: clamp(22px, 6.4vw, 30px); line-height: 1.35; color: #1b1200;
+      background: linear-gradient(180deg, #ffe08a, #f0b93a); box-shadow: 0 4px 0 #9a6d0c, 0 10px 24px rgba(0,0,0,.45);
+    }
+    .result .cap { margin-top: 8px; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.7); }
+
+    .intro {
+      position: absolute; top: 55%; left: 6%; right: 6%; text-align: center;
+      transition: opacity .25s ease;
+    }
+    .stage.spinning .intro, .stage.done .intro { opacity: 0; pointer-events: none; }
+    .intro p { margin: 0 0 10px; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); text-shadow: 0 2px 6px rgba(0,0,0,.85); }
+    .name-field { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+    .name-field label { font-size: 13px; font-weight: 700; color: #f1e9ff; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+    .name-field input {
+      width: min(240px, 80%); text-align: center; font: inherit; font-weight: 800; font-size: 16px;
+      color: #fff; background: rgba(0,0,0,.42); border: 1.5px solid rgba(255,255,255,.35); border-radius: 14px; padding: 8px 12px; outline: none;
+    }
+    .name-field input:focus { border-color: #ffd966; }
+    .name-field input::placeholder { color: rgba(255,255,255,.6); font-weight: 600; }
+
+    .wood {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 25%;
+      background:
+        repeating-linear-gradient(180deg, rgba(120, 62, 10, .18) 0 6px, rgba(255, 220, 150, .08) 6px 12px),
+        linear-gradient(180deg, #f2b45c 0%, #d98f3a 45%, #b86f24 100%);
+      border-top: 3px solid rgba(255, 226, 160, .8);
+      box-shadow: 0 -8px 24px rgba(0,0,0,.35);
+    }
+    .strip {
+      position: absolute; left: 0; right: 0; bottom: 8.5%; height: 15%;
+      display: flex; align-items: flex-end; gap: 2.2%; padding: 0 3%;
+      overflow-x: auto; overflow-y: visible; scroll-behavior: smooth; scrollbar-width: none;
+      direction: rtl;
+    }
+    .strip::-webkit-scrollbar { display: none; }
+    .tile {
+      flex: 0 0 13.5%; height: 62%; position: relative; border-radius: 12px 12px 8px 8px;
+      display: grid; place-items: center; background: rgba(255,255,255,.92);
+      border: 2px solid rgba(255,255,255,.9); box-shadow: 0 4px 10px rgba(0,0,0,.3);
+      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .tile::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -34%; height: 30%; border-radius: 4px; background: linear-gradient(180deg, #ffb347, #f08a1d); opacity: .9; }
+    .tile span { font-size: clamp(20px, 6.4vw, 30px); line-height: 1; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji", sans-serif; }
+    .tile.cur { transform: translateY(-14%) scale(1.12); box-shadow: 0 0 0 3px #ffd966, 0 6px 14px rgba(0,0,0,.4); }
+    .tile.win { transform: translateY(-26%) scale(1.28); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffd966, 0 8px 18px rgba(0,0,0,.45); z-index: 2; }
+    .stage.done .tile:not(.win) { opacity: .7; }
+
+    .controls {
+      position: absolute; left: 2%; right: 2%; bottom: 1.2%; height: 7%;
+      display: flex; gap: 8px; align-items: stretch; justify-content: center;
+    }
+    .btn {
+      font: inherit; font-weight: 900; font-size: clamp(13px, 3.8vw, 16px); border: 0; cursor: pointer; border-radius: 12px;
+      padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+      color: #1b1200; background: linear-gradient(180deg, #ffe08a, #f0b93a); box-shadow: 0 3px 0 #8a5f08, 0 6px 14px rgba(0,0,0,.35);
+      flex: 1 1 0; min-width: 0;
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a5f08; }
+    .btn[disabled] { opacity: .6; cursor: default; }
+    .btn.alt { color: #fff; background: linear-gradient(180deg, #3b2a7a, #241852); box-shadow: 0 3px 0 #120a2e, 0 6px 14px rgba(0,0,0,.35); }
+    .btn.share { color: #fff; background: linear-gradient(180deg, #22c55e, #15803d); box-shadow: 0 3px 0 #0b4a26, 0 6px 14px rgba(0,0,0,.35); }
+    .btn.small { flex: 0 1 auto; font-size: clamp(12px, 3.4vw, 14px); padding: 0 10px; }
+    .stage.spinning .controls .btn { visibility: hidden; }
+    .hidden, [hidden] { display: none !important; }
+
+    .mode-note {
+      position: absolute; top: 1.2%; left: 3%; font-size: 11px; font-weight: 800; color: #fff;
+      background: rgba(0,0,0,.45); border-radius: 999px; padding: 1px 9px; z-index: 3;
+    }
+    .fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+    .toast {
+      position: absolute; left: 50%; bottom: 27%; transform: translate(-50%, 10px); z-index: 5;
+      background: rgba(0,0,0,.82); color: #fff; font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+      opacity: 0; transition: opacity .25s ease, transform .25s ease; pointer-events: none; white-space: nowrap; max-width: 92%;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .sound {
+      position: absolute; top: 1.2%; right: 3%; z-index: 3; width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
+      background: rgba(0,0,0,.45); color: #fff; font-size: 16px; display: grid; place-items: center;
+    }
+    .back-home { position: absolute; top: 1.2%; right: calc(3% + 38px); z-index: 3; font-size: 11px; font-weight: 800; color: #fff; text-decoration: none;
+      background: rgba(0,0,0,.45); border-radius: 999px; padding: 4px 10px; }
+
+    .saved-view { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.88); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; }
+    .saved-view img { max-height: 74dvh; max-width: 100%; border-radius: 16px; }
+    .saved-view p { margin: 0; color: #fff; font-weight: 800; text-align: center; }
+    .saved-view button { font: inherit; font-weight: 900; border: 0; border-radius: 12px; padding: 8px 22px; background: #ffd966; color: #1b1200; }
+
+    .about-game { margin: 22px auto 0; width: min(760px, 100%); }
+    .about-game h1 { font-size: clamp(24px, 5.5vw, 34px); }
+    .about-game .outs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0; }
+    .about-game .outs li { background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-weight: 700; font-size: 14px; color: #dce9e2; }
+    @media (prefers-reduced-motion: reduce) { .bg i { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../">
+      <span class="logo" aria-hidden="true">⚽</span>
+      <span class="name">ألعاب علاء الدين<span class="domain">alaadin32.com</span></span>
+    </a>
+    <nav class="social" aria-label="حسابات علاء الدين">
+      <a href="https://x.com/Alaadin32" target="_blank" rel="noopener" aria-label="علاء الدين على X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.7l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.2 2h6.9l4.7 6.2L18.9 2zm-1.2 18h1.7L6.9 3.9H5.1L17.7 20z"/></svg><span>X</span></a>
+      <a href="https://t.me/Alaadin32" target="_blank" rel="noopener" aria-label="قناة علاء الدين على تيليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg><span>تيليجرام</span></a>
+    </nav>
+  </header>
+  <nav class="wrap site-nav" aria-label="أقسام الموقع">
+    <a href="../">الرئيسية</a>
+    <a href="../tools.html">الأدوات والبوتات</a>
+    <a href="../about.html">من نحن</a>
+    <a href="../contact.html">تواصل معنا</a>
+  </nav>
+
+  <main class="wrap g-wrap">
+    <section class="stage" id="stage" aria-label="لعبة ماذا ينتظرني في 2027">
+      <div class="bg" id="bg" aria-hidden="true"><div class="stars"></div></div>
+      <video class="cam" id="cam" playsinline webkit-playsinline muted autoplay aria-hidden="true"></video>
+      <div class="shade" aria-hidden="true"></div>
+
+      <span class="mode-note" id="modeNote">وضع بدون كاميرا</span>
+      <button type="button" class="sound" id="soundBtn" aria-label="كتم الصوت" aria-pressed="false">🔊</button>
+      <a class="back-home" href="../">كل الألعاب</a>
+
+      <h2 class="prompt">سيكون عام 2027<br>الخاص بك..<small id="promptSub">شنو مخبّي لك؟</small></h2>
+
+      <div class="card-zone">
+        <div class="card idle" id="card"><span class="em" id="cardEm">🔮</span></div>
+      </div>
+
+      <div class="intro" id="intro">
+        <p>اضغط «ابدأ» وشوف مفاجأتك في 2027 🎉</p>
+        <div class="name-field">
+          <label for="nameInput">اسمك (اختياري)</label>
+          <input id="nameInput" type="text" maxlength="20" autocomplete="given-name" placeholder="اكتب اسمك هنا" />
+        </div>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="who" id="resWho"></div>
+        <div class="title" id="resTitle"></div>
+        <div class="cap" id="resCap"></div>
+      </div>
+
+      <div class="wood" aria-hidden="true"></div>
+      <div class="strip" id="strip" aria-hidden="true"></div>
+
+      <div class="controls" id="controls">
+        <button type="button" class="btn" id="startBtn">ابدأ 🎲</button>
+        <button type="button" class="btn alt small" id="noCamBtn">بدون كاميرا</button>
+        <button type="button" class="btn" id="againBtn" hidden>جرّب مرة ثانية 🔁</button>
+        <button type="button" class="btn share" id="shareBtn" hidden>شارك النتيجة</button>
+        <button type="button" class="btn alt small" id="saveBtn" hidden>حفظ صورة</button>
+      </div>
+
+      <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+
+    <section class="page about-game">
+      <article>
+        <h1>ماذا ينتظرني في 2027؟</h1>
+        <p>لعبة توقعات مرحة من علاء الدين على طريقة فلاتر تيك توك. اضغط «ابدأ» واسمح للكاميرا إذا حبيت تشوف نفسك داخل اللعبة، أو العب بدون كاميرا. البطاقة فوق راسك تلف بسرعة بين الخيارات وتوقف على مفاجأتك في عام 2027، وبعدها تقدر تشارك النتيجة مع أصحابك أو تحفظها صورة.</p>
+        <h2>الخيارات في اللعبة</h2>
+        <ul class="outs" id="outsList"></ul>
+        <h2>الخصوصية</h2>
+        <p>صورة الكاميرا تتعرض على جهازك فقط، وما تنرسل ولا تنحفظ في أي سيرفر. اللعبة للترفيه والتسلية فقط.</p>
+        <a class="back" href="../">◀ ارجع لكل الألعاب</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="روابط الموقع">
+        <a href="../">الرئيسية</a>
+        <a href="../tools.html">الأدوات والبوتات</a>
+        <a href="../about.html">من نحن</a>
+        <a href="../privacy.html">سياسة الخصوصية</a>
+        <a href="../contact.html">تواصل معنا</a>
+      </nav>
+      <div class="social">
+        <a href="https://x.com/Alaadin32" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.7l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.2 2h6.9l4.7 6.2L18.9 2zm-1.2 18h1.7L6.9 3.9H5.1L17.7 20z"/></svg><span>@Alaadin32</span></a>
+        <a href="https://t.me/Alaadin32" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg><span>@Alaadin32</span></a>
+      </div>
+      <div>© 2026 ألعاب علاء الدين — <span dir="ltr">alaadin32.com</span> · صُنعت بواسطة علاء الدين</div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var URL_GAME = "https://alaadin32.com/2027/";
+    var OUTCOMES = [
+      { e: "💍", t: "زواج", c: "جهّز نفسك، الفرحة الكبيرة جاية! 🎉" },
+      { e: "💰", t: "فلوس كثيرة", c: "جيبك حيكون تقيل في 2027 😎" },
+      { e: "🚗", t: "سيارة جديدة", c: "اختار اللون من توا! 🔑" },
+      { e: "🏠", t: "بيت جديد", c: "مبروك الدار الجديدة مقدماً 🏡" },
+      { e: "✈️", t: "سفر", c: "جهّز الشنطة، الرحلة تستناك 🧳" },
+      { e: "👶", t: "مولود جديد", c: "البيت حيتعمّر فرحة وصياح 😄" },
+      { e: "🎓", t: "نجاح وتخرّج", c: "التعب ما راحش هدر، مبروك! 🎓" },
+      { e: "💼", t: "وظيفة جديدة", c: "باب رزق جديد يتفتح لك 🚪" },
+      { e: "📱", t: "آيفون جديد", c: "الكاميرا الجديدة تستناك 📸" },
+      { e: "🏆", t: "إنجاز كبير", c: "اسمك حينكتب بالذهب ✨" },
+      { e: "⚽", t: "ريال مدريد يفوز بالأبطال", c: "هلا مدريد! جهّز التيشيرت 🤍" },
+      { e: "🕋", t: "عمرة", c: "ربنا يتقبل منك ويجعلها قريبة 🤲" },
+      { e: "😴", t: "نوم وكسل", c: "المنبه حيستسلم قبلك 😂" },
+      { e: "🍔", t: "أكل وتسمين", c: "الدايت نبدوه في 2028 😅" },
+      { e: "🏋️", t: "رياضة وتنحيف", c: "حتطلع بعضلات جديدة 💪" },
+      { e: "🎉", t: "فرح ووناسة", c: "سنة ضحك وطلعات حلوة 🥳" },
+      { e: "📚", t: "دراسة", c: "الكتب تستناك، شد حيلك 🤓" },
+      { e: "🌟", t: "شهرة على السوشيال", c: "المتابعين حيزيدوا، جهّز المحتوى 📈" },
+      { e: "🧕", t: "حماتك تزورك كل يوم", c: "جهّز الشاهي والحلو 😂" },
+      { e: "💸", t: "ديون", c: "رتّب حساباتك من توا 😅" },
+      { e: "🤝", t: "صحبة جديدة", c: "صاحب جديد حيدخل حياتك 🤗" },
+      { e: "🌍", t: "هجرة", c: "بداية جديدة في بلاد بعيدة ✈️" },
+      { e: "🛍️", t: "تسوق", c: "الكروت حتسخن من كثر الشراء 🛒" },
+      { e: "🎁", t: "مفاجأة حلوة", c: "شي حلو ما كنتش متوقعه 🤩" },
+      { e: "🐱", t: "حيوان أليف جديد", c: "عضو جديد في العائلة 🐾" },
+      { e: "☕", t: "قهوة وراحة بال", c: "سنة هادية ومزاج رايق 😌" }
+    ];
+
+    var $ = function (id) { return document.getElementById(id); };
+    var stage = $("stage"), cam = $("cam"), card = $("card"), cardEm = $("cardEm"), strip = $("strip");
+    var startBtn = $("startBtn"), noCamBtn = $("noCamBtn"), againBtn = $("againBtn"), shareBtn = $("shareBtn"), saveBtn = $("saveBtn");
+    var nameInput = $("nameInput"), modeNote = $("modeNote"), toastEl = $("toast"), fx = $("fx");
+    var stream = null, cameraOn = false, spinning = false, lastResult = -1, soundOn = true, audioCtx = null;
+    var tiles = [];
+
+    // Fair random index using crypto
+    function randInt(n) {
+      var limit = Math.floor(4294967296 / n) * n, a = new Uint32Array(1), x;
+      do { crypto.getRandomValues(a); x = a[0]; } while (x >= limit);
+      return x % n;
+    }
+
+    // Build tiles + list
+    var outsList = $("outsList");
+    OUTCOMES.forEach(function (o, i) {
+      var d = document.createElement("div");
+      d.className = "tile"; d.dataset.i = i;
+      d.innerHTML = "<span></span>"; d.firstChild.textContent = o.e;
+      strip.appendChild(d); tiles.push(d);
+      var li = document.createElement("li"); li.textContent = o.e + " " + o.t; outsList.appendChild(li);
+    });
+
+    // Floating background emojis
+    (function () {
+      var bg = $("bg");
+      for (var k = 0; k < 12; k++) {
+        var s = document.createElement("i");
+        s.textContent = OUTCOMES[randInt(OUTCOMES.length)].e;
+        s.style.left = (randInt(92)) + "%";
+        s.style.fontSize = (18 + randInt(22)) + "px";
+        s.style.animationDuration = (9 + randInt(9)) + "s";
+        s.style.animationDelay = (-randInt(12)) + "s";
+        bg.appendChild(s);
+      }
+    })();
+
+    function toast(msg) {
+      toastEl.textContent = msg; toastEl.classList.add("show");
+      clearTimeout(toast._t); toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+    }
+
+    // Sound
+    function ac() {
+      if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; } }
+      if (audioCtx && audioCtx.state === "suspended") { audioCtx.resume().catch(function () {}); }
+      return audioCtx;
+    }
+    function tone(freq, dur, type, vol, when) {
+      var c = ac(); if (!c || !soundOn) return;
+      var t = c.currentTime + (when || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "square"; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+    }
+    function tick() { tone(900 + randInt(300), 0.05, "square", 0.05); }
+    function winSound() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.22, "triangle", 0.12, i * 0.11); }); }
+    $("soundBtn").addEventListener("click", function () {
+      soundOn = !soundOn; this.textContent = soundOn ? "🔊" : "🔇"; this.setAttribute("aria-pressed", String(!soundOn));
+    });
+
+    function playerName() { return (nameInput.value || "").replace(/\s+/g, " ").trim().slice(0, 20); }
+
+    // Camera
+    function startCamera() {
+      if (cameraOn && stream) return Promise.resolve(true);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
+      var req = navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false });
+      var timeout = new Promise(function (res) { setTimeout(function () { res(null); }, 15000); });
+      return Promise.race([req, timeout]).then(function (s) {
+        if (!s) { req.then(function (late) { late.getTracks().forEach(function (t) { t.stop(); }); }).catch(function () {}); return false; }
+        stream = s; cam.srcObject = s; cam.muted = true; cam.setAttribute("playsinline", "");
+        var p = cam.play(); if (p && p.catch) p.catch(function () {});
+        cameraOn = true; stage.classList.add("camera"); modeNote.textContent = "وضع الكاميرا";
+        return true;
+      }).catch(function () { return false; });
+    }
+
+    function centerTile(i, smooth) {
+      var t = tiles[i]; if (!t) return;
+      var left = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
+      // offsetLeft is relative to offsetParent; strip is positioned, so it's fine
+      try { strip.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" }); } catch (e) { strip.scrollLeft = left; }
+    }
+    function setCurrent(i) {
+      tiles.forEach(function (t) { t.classList.remove("cur"); });
+      tiles[i].classList.add("cur");
+      cardEm.textContent = OUTCOMES[i].e;
+      card.classList.remove("tick"); void card.offsetWidth; card.classList.add("tick");
+      centerTile(i, false);
+    }
+
+    function showButtons(state) {
+      startBtn.hidden = state !== "idle";
+      noCamBtn.hidden = state !== "idle";
+      againBtn.hidden = state !== "done";
+      shareBtn.hidden = state !== "done";
+      saveBtn.hidden = state !== "done";
+    }
+
+    function spin() {
+      if (spinning) return;
+      spinning = true;
+      stage.classList.remove("done"); stage.classList.add("spinning");
+      card.classList.remove("idle", "win");
+      tiles.forEach(function (t) { t.classList.remove("win", "cur"); });
+      showButtons("spin");
+      $("promptSub").textContent = "البطاقة تلف... استنى 👀";
+
+      var n = OUTCOMES.length;
+      var target = randInt(n);
+      if (n > 1 && target === lastResult) { target = (target + 1 + randInt(n - 1)) % n; }
+      var start = randInt(n);
+      var steps = 2 * n + ((target - start) % n + n) % n + randInt(n); // plenty of travel
+      // ensure landing exactly on target
+      steps = steps - (((start + steps) % n + n) % n - target + n) % n;
+      var total = 3400 + randInt(500);
+      var weights = [], sum = 0;
+      for (var k = 1; k <= steps; k++) { var w = Math.pow(k / steps, 2.4) + 0.12; weights.push(w); sum += w; }
+      var elapsed = 0, idx = start;
+      setCurrent(idx);
+      (function next(k) {
+        if (k > steps) { finish(target); return; }
+        var d = total * weights[k - 1] / sum;
+        setTimeout(function () {
+          idx = (idx + 1) % n; setCurrent(idx); tick();
+          next(k + 1);
+        }, d);
+      })(1);
+    }
+
+    function finish(target) {
+      lastResult = target;
+      var o = OUTCOMES[target];
+      setCurrent(target);
+      tiles[target].classList.remove("cur"); tiles[target].classList.add("win");
+      centerTile(target, true);
+      card.classList.add("win");
+      var name = playerName();
+      $("resWho").textContent = name ? name + "، 2027 حيكون عامك:" : "2027 حيكون عامك:";
+      $("resTitle").textContent = o.e + " " + o.t;
+      $("resCap").textContent = o.c;
+      $("promptSub").textContent = "هاي مفاجأتك!";
+      stage.classList.remove("spinning"); stage.classList.add("done");
+      stage.dataset.result = String(target);
+      spinning = false;
+      showButtons("done");
+      winSound();
+      confetti();
+    }
+
+    // Confetti
+    var parts = [], raf = 0;
+    function confetti() {
+      var r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fx.width = Math.round(r.width * dpr); fx.height = Math.round(r.height * dpr);
+      var ctx = fx.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var colors = ["#ffd966", "#f472b6", "#34d399", "#60a5fa", "#fb923c", "#ffffff", "#a78bfa"];
+      parts = [];
+      for (var i = 0; i < 140; i++) {
+        parts.push({
+          x: r.width / 2 + (Math.random() - .5) * r.width * .3, y: r.height * .3,
+          vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3,
+          s: 5 + Math.random() * 6, c: colors[i % colors.length], a: Math.random() * Math.PI, va: (Math.random() - .5) * .3,
+          shape: i % 5 === 0 ? "c" : "r", life: 0
+        });
+      }
+      cancelAnimationFrame(raf);
+      var startT = performance.now();
+      (function frame(now) {
+        ctx.clearRect(0, 0, r.width, r.height);
+        var alive = false;
+        parts.forEach(function (p) {
+          p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+          if (p.y < r.height + 20) alive = true;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
+          if (p.shape === "c") { ctx.beginPath(); ctx.arc(0, 0, p.s / 2, 0, Math.PI * 2); ctx.fill(); }
+          else ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66);
+          ctx.restore();
+        });
+        if (alive && now - startT < 5000) raf = requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, r.width, r.height);
+      })(startT);
+    }
+
+    // Share
+    function shareText() {
+      var o = OUTCOMES[lastResult]; if (!o) return "";
+      var name = playerName();
+      var head = name ? name + "، 2027 حيكون عامك: " : "2027 حيكون عامي: ";
+      return head + o.e + " " + o.t + "! جرّب حظك 👇 " + URL_GAME;
+    }
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return legacyCopy(txt); });
+      }
+      return Promise.resolve(legacyCopy(txt));
+    }
+    function legacyCopy(txt) {
+      try {
+        var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
+      } catch (e) { return false; }
+    }
+    shareBtn.addEventListener("click", function () {
+      var txt = shareText(); if (!txt) return;
+      if (navigator.share) {
+        navigator.share({ title: "ماذا ينتظرني في 2027؟", text: txt }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyText(txt).then(function (ok) { toast(ok ? "تم نسخ النتيجة والرابط ✅" : "انسخ الرابط: " + URL_GAME); });
+        });
+      } else {
+        copyText(txt).then(function (ok) { toast(ok ? "تم نسخ النتيجة والرابط ✅" : "انسخ الرابط: " + URL_GAME); });
+      }
+    });
+
+    // Save snapshot
+    function rr(ctx, x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+    function drawCover(ctx, v, W, H) {
+      var vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) return false;
+      var s = Math.max(W / vw, H / vh), dw = vw * s, dh = vh * s;
+      ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1);
+      ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      ctx.restore(); return true;
+    }
+    function saveImage() {
+      var idx = lastResult; if (idx < 0) return;
+      var o = OUTCOMES[idx];
+      var W = 720, H = 1280, c = document.createElement("canvas"); c.width = W; c.height = H;
+      var ctx = c.getContext("2d");
+      var drewCam = false;
+      if (cameraOn && cam.readyState >= 2) { try { drewCam = drawCover(ctx, cam, W, H); } catch (e) { drewCam = false; } }
+      if (!drewCam) {
+        var g = ctx.createLinearGradient(0, 0, W * .3, H);
+        g.addColorStop(0, "#2a1664"); g.addColorStop(.45, "#1a0f3d"); g.addColorStop(1, "#0b0720");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        var rg = ctx.createRadialGradient(W / 2, H * .18, 10, W / 2, H * .18, W * .5);
+        rg.addColorStop(0, "rgba(255,214,102,.35)"); rg.addColorStop(1, "rgba(255,214,102,0)");
+        ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+        ctx.font = "44px sans-serif"; ctx.textAlign = "center";
+        for (var k = 0; k < 14; k++) { ctx.globalAlpha = .5; ctx.fillText(OUTCOMES[(k * 7 + idx) % OUTCOMES.length].e, 40 + ((k * 173) % (W - 80)), 120 + ((k * 311) % (H - 400))); }
+        ctx.globalAlpha = 1;
+      }
+      var sh = ctx.createLinearGradient(0, 0, 0, H);
+      sh.addColorStop(0, "rgba(0,0,0,.45)"); sh.addColorStop(.22, "rgba(0,0,0,0)"); sh.addColorStop(.55, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.55)");
+      ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H);
+
+      ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      // title
+      ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = 12;
+      ctx.font = "900 52px Cairo, sans-serif"; ctx.fillText("سيكون عام 2027", W / 2, H * 0.065, W - 60);
+      ctx.fillText("الخاص بك..", W / 2, H * 0.118, W - 60);
+      ctx.shadowBlur = 0;
+
+      // card
+      var cw = W * .34, ch = cw * 1.08, cx = (W - cw) / 2, cy = H * .21;
+      ctx.save(); ctx.shadowColor = "rgba(255,217,102,.8)"; ctx.shadowBlur = 40;
+      rr(ctx, cx, cy, cw, ch, cw * .22); ctx.fillStyle = "#f8f4ff"; ctx.fill(); ctx.restore();
+      ctx.lineWidth = 8; ctx.strokeStyle = "#ffd966"; rr(ctx, cx, cy, cw, ch, cw * .22); ctx.stroke();
+      ctx.font = "150px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji', sans-serif";
+      ctx.fillText(o.e, W / 2, cy + ch / 2 + 8);
+
+      // result
+      var name = playerName();
+      ctx.fillStyle = "#ffe9a8"; ctx.font = "800 30px Cairo, sans-serif";
+      ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 8;
+      ctx.fillText(name ? name + "، 2027 حيكون عامك:" : "2027 حيكون عامك:", W / 2, H * .575);
+      var label = o.e + " " + o.t;
+      ctx.font = "900 50px Cairo, sans-serif";
+      var tw = Math.min(W - 60, ctx.measureText(label).width + 70);
+      ctx.shadowBlur = 0;
+      var tg = ctx.createLinearGradient(0, H * .59, 0, H * .66);
+      tg.addColorStop(0, "#ffe08a"); tg.addColorStop(1, "#f0b93a");
+      rr(ctx, (W - tw) / 2, H * .595, tw, 86, 22); ctx.fillStyle = tg; ctx.fill();
+      ctx.fillStyle = "#1b1200"; ctx.fillText(label, W / 2, H * .595 + 46, tw - 30);
+      ctx.fillStyle = "#fff"; ctx.font = "800 32px Cairo, sans-serif";
+      ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 8;
+      ctx.fillText(o.c, W / 2, H * .71, W - 60);
+      ctx.shadowBlur = 0;
+
+      // wood + tiles around result
+      var wy = H * .75;
+      var wg = ctx.createLinearGradient(0, wy, 0, H);
+      wg.addColorStop(0, "#f2b45c"); wg.addColorStop(.45, "#d98f3a"); wg.addColorStop(1, "#b86f24");
+      ctx.fillStyle = wg; ctx.fillRect(0, wy, W, H - wy);
+      ctx.fillStyle = "rgba(255,226,160,.8)"; ctx.fillRect(0, wy, W, 5);
+      var count = 7, tw2 = 78, gap = 16, totalW = count * tw2 + (count - 1) * gap, sx = (W - totalW) / 2;
+      for (var j = 0; j < count; j++) {
+        var oi = ((idx - 3 + j) % OUTCOMES.length + OUTCOMES.length) % OUTCOMES.length;
+        var x = sx + j * (tw2 + gap), y = H * .80, isWin = j === 3;
+        var size = isWin ? tw2 * 1.22 : tw2, ox = x - (size - tw2) / 2, oy = y - (size - tw2) / 2 - (isWin ? 18 : 0);
+        ctx.fillStyle = "#f08a1d"; rr(ctx, x + tw2 * .2, y + tw2 + 4, tw2 * .6, 26, 5); ctx.fill();
+        rr(ctx, ox, oy, size, size, 16); ctx.fillStyle = "rgba(255,255,255,.94)"; ctx.fill();
+        ctx.lineWidth = isWin ? 6 : 3; ctx.strokeStyle = isWin ? "#ffd966" : "#fff"; ctx.stroke();
+        ctx.font = (isWin ? 62 : 48) + "px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji', sans-serif";
+        ctx.fillText(OUTCOMES[oi].e, ox + size / 2, oy + size / 2 + 4);
+      }
+      ctx.fillStyle = "rgba(60,30,0,.85)"; ctx.font = "800 26px Cairo, sans-serif";
+      ctx.fillText("alaadin32.com/2027  ·  ماذا ينتظرني في 2027؟", W / 2, H * .955);
+
+      var done = function (blob) {
+        if (!blob) { toast("ما قدرناش نحفظ الصورة"); return; }
+        var url = URL.createObjectURL(blob);
+        var isiOS = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.userAgent.indexOf("Mac") > -1 && "ontouchend" in document);
+        var a = document.createElement("a");
+        if (!isiOS && "download" in a) {
+          a.href = url; a.download = "2027-alaadin.png"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          toast("تم حفظ الصورة 📸");
+          setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+        } else {
+          var v = document.createElement("div"); v.className = "saved-view";
+          v.innerHTML = '<img alt="نتيجة 2027"><p>اضغط مطوّلاً على الصورة واختر «حفظ في الصور»</p><button type="button">إغلاق</button>';
+          v.querySelector("img").src = url;
+          v.querySelector("button").onclick = function () { v.remove(); URL.revokeObjectURL(url); };
+          document.body.appendChild(v);
+        }
+      };
+      try { c.toBlob(done, "image/png"); } catch (e) { toast("ما قدرناش نحفظ الصورة"); }
+    }
+    saveBtn.addEventListener("click", saveImage);
+
+    function begin(useCam) {
+      if (spinning) return;
+      ac();
+      startBtn.disabled = true; noCamBtn.disabled = true;
+      var go = function () { startBtn.disabled = false; noCamBtn.disabled = false; spin(); };
+      if (useCam && !cameraOn) {
+        startBtn.textContent = "جاري فتح الكاميرا...";
+        startCamera().then(function (ok) {
+          startBtn.textContent = "ابدأ 🎲";
+          if (!ok) { modeNote.textContent = "وضع بدون كاميرا"; toast("الكاميرا مش متاحة، بنكمل بدونها 🙂"); }
+          go();
+        });
+      } else go();
+    }
+    startBtn.addEventListener("click", function () { begin(true); });
+    noCamBtn.addEventListener("click", function () { if (!cameraOn) modeNote.textContent = "وضع بدون كاميرا"; begin(false); });
+    againBtn.addEventListener("click", function () { ac(); spin(); });
+    nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); nameInput.blur(); } });
+
+    modeNote.textContent = (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? "اضغط ابدأ للكاميرا" : "وضع بدون كاميرا";
+    showButtons("idle");
+    window.addEventListener("pagehide", function () { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); });
+
+    // expose for testing
+    window.__g2027 = { outcomes: OUTCOMES, shareText: shareText, result: function () { return lastResult; } };
+  })();
+  </script>
+</body>
+</html>
