@@ -12,10 +12,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>كورة 3D | ألعاب علاء الدين</title>
-  <meta name="description" content="كورة 3D: مباراة كرة قدم ثلاثية الأبعاد مجانية من علاء الدين، العب ضد الكمبيوتر 5 ضد 5 لمدة 3 دقائق من المتصفح على الجوال والكمبيوتر." />
+  <meta name="description" content="كورة 3D: مباراة كرة قدم ثلاثية الأبعاد 11 ضد 11 مجانية من علاء الدين، العب ضد الكمبيوتر من المتصفح على الجوال والكمبيوتر." />
   <link rel="canonical" href="https://alaadin32.com/fc/" />
   <meta property="og:title" content="كورة 3D | ألعاب علاء الدين" />
-  <meta property="og:description" content="مباراة 5 ضد 5 ثلاثية الأبعاد ضد الكمبيوتر، مرّر وسدّد وسجّل في 3 دقائق." />
+  <meta property="og:description" content="مباراة 11 ضد 11 ثلاثية الأبعاد ضد الكمبيوتر، مرّر وسدّد وسجّل." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alaadin32.com/fc/" />
   <meta property="og:locale" content="ar_AR" />
@@ -52,23 +52,20 @@
     <a href="../contact.html">تواصل معنا</a>
   </nav>
 
-  <main class="wrap fc-wrap">
-    <section class="fc-title">
-      <h1>كورة 3D <span aria-hidden="true">⚽</span></h1>
-      <p>مباراة 5 ضد 5 ضد الكمبيوتر · 3 دقائق</p>
-    </section>
-
+  <main class="fc-main">
     <div id="stage" class="stage">
       <canvas id="game" aria-label="ملعب كورة 3D"></canvas>
 
       <div id="hud" class="hud" hidden>
-        <div class="scoreboard" dir="ltr">
-          <span class="sb-team" id="sbHome"><i class="kit kit-home"></i><b id="homeName">الأبيض</b></span>
-          <span class="sb-score"><b id="scoreHome">0</b><em>-</em><b id="scoreAway">0</b></span>
-          <span class="sb-team" id="sbAway"><b id="awayName">الداكن</b><i class="kit kit-away"></i></span>
-          <span class="sb-time" id="clock">03:00</span>
+        <canvas id="hudScore" class="hud-score" aria-label="النتيجة والوقت"></canvas>
+        <canvas id="hudHome" class="hud-player hud-left" aria-label="لاعبك"></canvas>
+        <canvas id="hudAway" class="hud-player hud-right" aria-label="لاعب الخصم"></canvas>
+        <div class="hud-tools">
+          <button type="button" id="muteBtn" class="icon-btn" aria-label="كتم الصوت">🔊</button>
+          <button type="button" id="fullBtn" class="icon-btn" aria-label="ملء الشاشة">⛶</button>
+          <button type="button" id="pauseBtn" class="icon-btn" aria-label="إيقاف مؤقت">❚❚</button>
         </div>
-        <button type="button" id="pauseBtn" class="icon-btn" aria-label="إيقاف مؤقت">❚❚</button>
+        <canvas id="replayTag" class="replay-tag" hidden></canvas>
       </div>
 
       <div id="banner" class="banner" hidden aria-live="assertive"></div>
@@ -77,56 +74,101 @@
 
       <div id="touch" class="touch" hidden>
         <div id="joy" class="joy" aria-label="عصا التحكم"><div id="knob" class="knob"></div></div>
-        <div class="tbtns">
-          <button type="button" id="tSprint" class="tbtn sprint">سرعة</button>
-          <button type="button" id="tPass" class="tbtn pass">تمرير</button>
-          <button type="button" id="tShoot" class="tbtn shoot">تسديد</button>
+        <div class="tbtns" id="tbtnsAttack">
+          <button type="button" class="tbtn sprint" data-btn="sprint">سرعة</button>
+          <button type="button" class="tbtn through" data-btn="through">بينية</button>
+          <button type="button" class="tbtn pass" data-btn="pass">تمرير</button>
+          <button type="button" class="tbtn shoot" data-btn="shoot">تسديد</button>
+        </div>
+        <div class="tbtns" id="tbtnsDefend" hidden>
+          <button type="button" class="tbtn sprint" data-btn="sprint">سرعة</button>
+          <button type="button" class="tbtn sw" data-btn="switch">تبديل</button>
+          <button type="button" class="tbtn tackle" data-btn="tackle">افتكاك</button>
+          <button type="button" class="tbtn slide" data-btn="slide">انزلاق</button>
         </div>
       </div>
 
-      <div id="startScreen" class="overlay">
-        <div class="panel">
-          <h2>كورة 3D</h2>
-          <p class="lead">اختر فريقك والعب مباراة 5 ضد 5 ضد الكمبيوتر في 3 دقائق.</p>
-          <div class="teams" role="radiogroup" aria-label="اختر فريقك">
-            <button type="button" class="team sel" data-team="0" role="radio" aria-checked="true"><i class="kit kit-home big"></i><span>الأبيض</span></button>
-            <span class="vs">ضد</span>
-            <button type="button" class="team" data-team="1" role="radio" aria-checked="false"><i class="kit kit-away big"></i><span>الداكن</span></button>
+      <div id="menuScreen" class="overlay">
+        <div class="panel menu">
+          <div class="menu-title"><span>كورة 3D</span><small>مباراة كاملة 11 ضد 11 · من علاء الدين</small></div>
+          <div class="menu-grid">
+            <div class="menu-col">
+              <h3>فريقك</h3>
+              <div id="homeTeams" class="team-list" role="radiogroup" aria-label="فريقك"></div>
+            </div>
+            <div class="menu-col vs-col">
+              <div class="vs-badge">VS</div>
+              <div class="opt">
+                <h3>الصعوبة</h3>
+                <div id="diffSel" class="seg" role="radiogroup" aria-label="الصعوبة">
+                  <button type="button" data-v="0">سهل</button>
+                  <button type="button" data-v="1" class="sel">متوسط</button>
+                  <button type="button" data-v="2">صعب</button>
+                </div>
+              </div>
+              <div class="opt">
+                <h3>مدة المباراة</h3>
+                <div id="lenSel" class="seg" role="radiogroup" aria-label="مدة المباراة">
+                  <button type="button" data-v="2">دقيقتان</button>
+                  <button type="button" data-v="4" class="sel">4 دقائق</button>
+                  <button type="button" data-v="6">6 دقائق</button>
+                </div>
+              </div>
+              <div class="opt">
+                <h3>الجودة</h3>
+                <div id="qualSel" class="seg" role="radiogroup" aria-label="الجودة">
+                  <button type="button" data-v="low">منخفضة</button>
+                  <button type="button" data-v="high" class="sel">عالية</button>
+                </div>
+              </div>
+            </div>
+            <div class="menu-col">
+              <h3>الخصم</h3>
+              <div id="awayTeams" class="team-list" role="radiogroup" aria-label="الخصم"></div>
+            </div>
           </div>
-          <p class="muted small">اضغط على الفريق الآخر لتلعب به.</p>
           <button type="button" id="startBtn" class="g-btn primary wide">ابدأ المباراة ⚽</button>
-          <div class="help">
-            <p><b>الكمبيوتر:</b> WASD أو الأسهم للحركة · مسافة للتسديد (اضغط مطولاً للقوة) · X أو E للتمرير · Shift للسرعة</p>
-            <p><b>الجوال:</b> عصا التحكم يسار، وأزرار التمرير والتسديد والسرعة يمين.</p>
-          </div>
           <p id="loadErr" class="err" hidden>تعذّر تشغيل العرض ثلاثي الأبعاد. جرّب متصفحاً أحدث.</p>
         </div>
       </div>
 
       <div id="pauseScreen" class="overlay" hidden>
-        <div class="panel">
+        <div class="panel small-panel">
           <h2>إيقاف مؤقت</h2>
           <button type="button" id="resumeBtn" class="g-btn primary wide">متابعة اللعب ▶</button>
-          <button type="button" id="restartBtn" class="g-btn secondary wide">مباراة جديدة 🔁</button>
+          <button type="button" id="restartBtn" class="g-btn secondary wide">العودة للقائمة</button>
+        </div>
+      </div>
+
+      <div id="halfScreen" class="overlay" hidden>
+        <div class="panel small-panel">
+          <h2>نهاية الشوط الأول</h2>
+          <div class="final" id="halfScore"></div>
+          <button type="button" id="halfBtn" class="g-btn primary wide">ابدأ الشوط الثاني ▶</button>
         </div>
       </div>
 
       <div id="endScreen" class="overlay" hidden>
-        <div class="panel">
+        <div class="panel small-panel">
           <div class="end-icon" id="endIcon" aria-hidden="true">🏁</div>
-          <h2 id="endTitle">صافرة النهاية</h2>
-          <div class="final" dir="ltr"><span id="endHomeName">الأبيض</span> <b id="endHome">0</b> - <b id="endAway">0</b> <span id="endAwayName">الداكن</span></div>
+          <h2>صافرة النهاية</h2>
+          <div class="final" id="endScore"></div>
           <p id="endMessage"></p>
           <button type="button" id="againBtn" class="g-btn primary wide">العب مرة أخرى 🔁</button>
+          <button type="button" id="menuBtn" class="g-btn secondary wide">القائمة الرئيسية</button>
           <a class="home-link" href="../">العودة إلى كل الألعاب</a>
         </div>
       </div>
     </div>
 
-    <section class="fc-info">
-      <h2>طريقة اللعب</h2>
-      <p>تتحكم تلقائياً باللاعب الأقرب للكرة من فريقك. راوغ ومرّر لزملائك وسدّد نحو المرمى، وكلما ضغطت زر التسديد أطول كانت التسديدة أقوى. إذا خرجت الكرة من الملعب تُعاد برمية تماس أو ركلة مرمى.</p>
-      <p class="muted small">لعبة أصلية من صنع علاء الدين. أسماء الفرق وألوانها عامة ولا تمثل أي نادٍ رسمي.</p>
+    <section class="wrap fc-info">
+      <h1>كورة 3D ⚽</h1>
+      <p>مباراة كرة قدم ثلاثية الأبعاد 11 ضد 11 ضد الكمبيوتر من صنع علاء الدين. اختر فريقك وخصمك والصعوبة ومدة المباراة، ثم مرّر وسدّد وسجّل.</p>
+      <div class="help-grid">
+        <p><b>الكمبيوتر:</b> WASD أو الأسهم للحركة · Shift سرعة · J أو X تمرير قصير · K أو C بينية عالية · مسافة تسديد (اضغط مطولاً للقوة) · عند الدفاع: J افتكاك و K انزلاق · Q أو E تبديل اللاعب · P إيقاف مؤقت</p>
+        <p><b>الجوال:</b> عصا تحكم يسار، وأزرار يمين تتغير حسب الاستحواذ: تمرير، بينية، تسديد، سرعة عند الهجوم، وافتكاك، انزلاق، تبديل، سرعة عند الدفاع.</p>
+      </div>
+      <p class="muted small">أطقم الفرق وألوانها عامة ولا تحمل شعارات أندية أو اتحادات رسمية.</p>
     </section>
   </main>
 
