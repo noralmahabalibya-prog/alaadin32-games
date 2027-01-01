@@ -11,7 +11,7 @@
   var susById = {}; C.suspects.forEach(function (s) { susById[s.id] = s; });
 
   function fresh() {
-    return { started: false, startAt: 0, elapsed: 0, points: C.investigationPoints, unlocked: [], examined: [], asked: {}, pinned: [], notes: "", attempts: [], finished: false, solved: false, score: 0, tab: "case", suspect: null };
+    return { started: false, startAt: 0, elapsed: 0, points: C.investigationPoints, unlocked: [], examined: [], asked: {}, pinned: [], notes: "", attempts: [], finished: false, solved: false, score: 0, tab: "case", suspect: null, hints: 0 };
   }
   function load() {
     try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && typeof s === "object") return Object.assign(fresh(), s); } catch (e) {}
@@ -58,6 +58,7 @@
     app.innerHTML = h;
     var tabs = $("#cfTabs");
     tabs.hidden = false;
+    if (S.tab === "scene") setupViewer(); else viewer = null;
     tabs.innerHTML = TABS.map(function (t) {
       var dot = t.id === "clues" ? '<span class="dot">' + S.unlocked.length + "</span>" : "";
       return '<button type="button" data-tab="' + t.id + '" class="' + (S.tab === t.id ? "on " : "") + (t.id === "accuse" ? "accuse" : "") + '">' + dot + '<span class="i" aria-hidden="true">' + t.i + "</span>" + t.n + "</button>";
@@ -94,17 +95,192 @@
       '<button type="button" class="cf-btn sec small" id="cfReset">إعادة التحقيق من البداية</button></div>';
   }
 
+  function sceneFound() { return C.scene.hotspots.filter(function (h) { return S.examined.indexOf(h.id) >= 0; }).length; }
+  function progressText() { return "عثرت على " + sceneFound() + " من " + C.scene.hotspots.length + " أدلة في المكان"; }
   function vScene() {
     var sc = C.scene;
-    return '<div class="cf-card"><h2>مسرح الجريمة</h2><div class="cf-scene"><img src="' + esc(sc.image) + '" alt="مسرح الجريمة">' +
-      sc.hotspots.map(function (hs, i) {
+    var found = sc.hotspots.filter(function (hs) { return S.examined.indexOf(hs.id) >= 0; });
+    var h = '<div class="cf-card sv-card"><div class="sv-head"><h2>مسرح الجريمة</h2><span class="cf-pill" id="svProgress">' + progressText() + "</span></div>" +
+      '<div class="sv" id="sv"><div class="sv-stage" id="svStage"><img id="svImg" src="' + esc(sc.image) + '" alt="مسرح الجريمة" draggable="false" decoding="async">' +
+      sc.hotspots.map(function (hs) {
         var done = S.examined.indexOf(hs.id) >= 0;
-        return '<button type="button" class="hs' + (done ? " done" : "") + '" style="left:' + hs.x + "%;top:" + hs.y + '%" data-hs="' + esc(hs.id) + '" aria-label="' + esc(hs.label) + '">' + (done ? "✓" : "؟") + "</button>";
-      }).join("") + '</div><p class="cf-muted" style="font-size:13px">' + esc(sc.caption || "") + "</p>" +
-      sc.hotspots.filter(function (hs) { return S.examined.indexOf(hs.id) >= 0; }).map(function (hs) { return clueHtml(clueById[hs.clue]); }).join("") + "</div>";
+        var st = hs.w ? "left:" + hs.x + "%;top:" + hs.y + "%;width:" + hs.w + "%;height:" + hs.h + "%;" : "left:" + hs.x + "%;top:" + hs.y + "%;";
+        return '<button type="button" class="shp' + (hs.w ? " box" : "") + (done ? " done" : "") + '" style="' + st + '" data-hs="' + esc(hs.id) + '" aria-label="' + esc(hs.label) + '"><span class="mk">' + (done ? "✓" : "") + "</span></button>";
+      }).join("") + '</div>' +
+      '<div class="sv-tools"><button type="button" class="sv-tool" data-zoom="in" aria-label="تكبير">+</button><button type="button" class="sv-tool" data-zoom="out" aria-label="تصغير">−</button><button type="button" class="sv-tool" data-zoom="reset" aria-label="إعادة الضبط">⟲</button></div>' +
+      '<div class="sv-lens" id="svLens" hidden></div></div>' +
+      '<div class="sv-bar"><p class="cf-muted sv-cap">' + esc(sc.caption || "") + '</p><button type="button" class="cf-btn sec small" id="svHint">💡 تلميح <small>(−' + hintCost() + ' نقطة)</small></button></div>' +
+      '<div class="sv-found" id="svFound">' + found.map(foundChip).join("") + "</div></div>";
+    return h;
+  }
+  function hintCost() { return (C.scene && C.scene.hintCost) || 20; }
+  function foundChip(hs) {
+    var c = hs.clue ? clueById[hs.clue] : null;
+    return '<button type="button" class="chip' + (c ? "" : " flavor") + '" data-hs="' + esc(hs.id) + '">' + (c ? "🔎 " : "• ") + esc(c ? c.title : hs.label) + "</button>";
+  }
+
+  // ---- evidence card ----
+  function openCard(id) {
+    var hs = C.scene.hotspots.filter(function (x) { return x.id === id; })[0];
+    if (!hs) return;
+    var c = hs.clue ? clueById[hs.clue] : null;
+    var img = hs.closeup || (c && c.image) || "";
+    var old = $("#svModal"); if (old) old.remove();
+    var m = document.createElement("div");
+    m.id = "svModal"; m.className = "sv-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    var body = "";
+    if (c) {
+      var pinned = S.pinned.indexOf(c.id) >= 0;
+      body = '<span class="type">' + esc(c.type) + "</span><h3>" + esc(c.title) + "</h3>" +
+        (img ? '<img src="' + esc(img) + '" alt="' + esc(c.title) + '">' : "") +
+        "<p>" + esc(c.text) + "</p>" + (c.list ? "<ul>" + c.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + (c.note ? "<p><b>" + esc(c.note) + "</b></p>" : "") +
+        '<p class="nb">' + (pinned ? "📌 أُضيف إلى دفتر المحقق" : "") + "</p>";
+    } else {
+      body = '<span class="type">ملاحظة</span><h3>' + esc(hs.label) + "</h3>" + (img ? '<img src="' + esc(img) + '" alt="' + esc(hs.label) + '">' : "") + "<p>" + esc(hs.flavor || "لا شيء مهم هنا.") + "</p>";
+    }
+    m.innerHTML = '<div class="sv-modal-bg" data-close-card></div><div class="sv-modal-card"><button type="button" class="sv-close" data-close-card aria-label="إغلاق">✕</button>' + body + '<button type="button" class="cf-btn wide" data-close-card>متابعة الفحص</button></div>';
+    document.body.appendChild(m);
+    requestAnimationFrame(function () { m.classList.add("show"); });
+  }
+  function closeCard() { var m = $("#svModal"); if (m) { m.classList.remove("show"); setTimeout(function () { m.remove(); }, 200); } }
+
+  function examineHotspot(id) {
+    var hs = C.scene.hotspots.filter(function (x) { return x.id === id; })[0];
+    if (!hs) return;
+    var first = S.examined.indexOf(id) < 0;
+    if (first) {
+      S.examined.push(id);
+      if (hs.clue) { unlock(hs.clue, true); if (S.pinned.indexOf(hs.clue) < 0) S.pinned.push(hs.clue); }
+      save();
+    }
+    var btn = $('.shp[data-hs="' + id + '"]');
+    if (btn) { btn.classList.add("done", "flash"); var mk = btn.querySelector(".mk"); if (mk) mk.textContent = "✓"; }
+    var pr = $("#svProgress"); if (pr) pr.textContent = progressText();
+    var fl = $("#svFound");
+    if (fl && first) fl.insertAdjacentHTML("beforeend", foundChip(hs));
+    var dot = $(".cf-tabs .dot"); if (dot) dot.textContent = S.unlocked.length;
+    setTimeout(function () { openCard(id); }, first ? 420 : 0);
+  }
+  function useHint() {
+    var left = C.scene.hotspots.filter(function (h) { return S.examined.indexOf(h.id) < 0; });
+    if (!left.length) { toast("عثرت على كل شيء في المكان"); return; }
+    var real = left.filter(function (h) { return h.clue; });
+    var hs = (real.length ? real : left)[0];
+    S.hints = (S.hints || 0) + 1; save();
+    if (viewer) viewer.focus(hs);
+    var btn = $('.shp[data-hs="' + hs.id + '"]');
+    if (btn) { btn.classList.remove("hint"); void btn.offsetWidth; btn.classList.add("hint"); setTimeout(function () { btn.classList.remove("hint"); }, 2600); }
+    toast("تلميح: انظر حول «" + hs.label + "» (−" + hintCost() + " نقطة)");
+  }
+
+  // ---- pan / zoom viewer ----
+  var viewer = null;
+  function setupViewer() {
+    viewer = null;
+    var vp = $("#sv"); if (!vp) return;
+    var stage = $("#svStage"), img = $("#svImg"), lens = $("#svLens");
+    var s = 1, tx = 0, ty = 0, base = 1, iw = 0, ih = 0;
+    function layout() {
+      var r = vp.getBoundingClientRect();
+      var nw = img.naturalWidth || 1280, nh = img.naturalHeight || 720;
+      // fit: contain on wide screens, fill height (pan sideways) on portrait phones
+      var fit = Math.min(r.width / nw, r.height / nh);
+      var cover = Math.max(r.width / nw, r.height / nh);
+      base = (r.height > r.width * 0.9) ? cover : fit;
+      iw = nw; ih = nh;
+      stage.style.width = nw + "px"; stage.style.height = nh + "px";
+    }
+    function clamp() {
+      var r = vp.getBoundingClientRect();
+      var w = iw * s, h = ih * s;
+      tx = w <= r.width ? (r.width - w) / 2 : Math.min(0, Math.max(r.width - w, tx));
+      ty = h <= r.height ? (r.height - h) / 2 : Math.min(0, Math.max(r.height - h, ty));
+    }
+    function apply(anim) {
+      clamp();
+      stage.style.transition = anim ? "transform .35s ease" : "none";
+      stage.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s + ")";
+      var inv = 1 / s;
+      Array.prototype.forEach.call(stage.querySelectorAll(".shp .mk"), function (m) { m.style.transform = "translate(-50%,-50%) scale(" + inv + ")"; });
+    }
+    function reset(anim) { layout(); s = base; tx = 0; ty = 0; apply(anim); }
+    function zoomAt(cx, cy, ns, anim) {
+      ns = Math.max(base, Math.min(base * 4, ns));
+      var k = ns / s;
+      tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; s = ns; apply(anim);
+    }
+    function rel(ev) { var r = vp.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
+    img.onload = function () { reset(false); };
+    reset(false);
+    window.addEventListener("resize", function () { if (document.body.contains(vp)) reset(false); });
+
+    var pts = {}, last = null, pinchD = 0, moved = false, downTarget = null, lastTap = 0, lastTapPos = null;
+    vp.addEventListener("pointerdown", function (ev) {
+      vp.setPointerCapture && vp.setPointerCapture(ev.pointerId);
+      pts[ev.pointerId] = rel(ev);
+      var n = Object.keys(pts).length;
+      if (n === 1) { last = rel(ev); moved = false; downTarget = ev.target.closest("[data-hs]"); }
+      if (n === 2) { var a = Object.values(pts); pinchD = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); moved = true; }
+    });
+    vp.addEventListener("pointermove", function (ev) {
+      var p = rel(ev);
+      if (lens && ev.pointerType === "mouse" && !(ev.buttons)) {
+        lens.hidden = false; lens.style.left = p.x + "px"; lens.style.top = p.y + "px";
+        var ix = (p.x - tx) / s, iy = (p.y - ty) / s;
+        lens.style.backgroundImage = "url('" + img.src + "')";
+        lens.style.backgroundSize = iw * s * 1.8 + "px " + ih * s * 1.8 + "px";
+        lens.style.backgroundPosition = (-ix * s * 1.8 + 45) + "px " + (-iy * s * 1.8 + 45) + "px";
+      }
+      if (!(ev.pointerId in pts)) return;
+      pts[ev.pointerId] = p;
+      var ids = Object.keys(pts);
+      if (ids.length === 2) {
+        var a = pts[ids[0]], b = pts[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinchD) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, s * d / pinchD, false);
+        pinchD = d; return;
+      }
+      if (last) {
+        var dx = p.x - last.x, dy = p.y - last.y;
+        if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+        if (moved) { tx += dx; ty += dy; apply(false); vp.classList.add("drag"); }
+        last = p;
+      }
+    });
+    function up(ev) {
+      var wasMoved = moved;
+      delete pts[ev.pointerId];
+      var n = Object.keys(pts).length;
+      if (n < 2) pinchD = 0;
+      if (n === 1) { last = pts[Object.keys(pts)[0]]; return; }
+      last = null; vp.classList.remove("drag");
+      if (ev.type !== "pointerup" || wasMoved) return;
+      var now = Date.now(), p = rel(ev);
+      if (now - lastTap < 320 && lastTapPos && Math.hypot(p.x - lastTapPos.x, p.y - lastTapPos.y) < 30) {
+        zoomAt(p.x, p.y, s > base * 1.2 ? base : base * 2.2, true); lastTap = 0; return;
+      }
+      lastTap = now; lastTapPos = p;
+      var hsEl = downTarget;
+      if (hsEl) examineHotspot(hsEl.getAttribute("data-hs"));
+    }
+    vp.addEventListener("pointerup", up);
+    vp.addEventListener("pointercancel", up);
+    vp.addEventListener("pointerleave", function () { if (lens) lens.hidden = true; });
+    vp.addEventListener("wheel", function (ev) { ev.preventDefault(); var p = rel(ev); zoomAt(p.x, p.y, s * (ev.deltaY < 0 ? 1.15 : 1 / 1.15), false); }, { passive: false });
+    vp.addEventListener("dblclick", function (ev) { ev.preventDefault(); });
+    viewer = {
+      zoom: function (dir) { var r = vp.getBoundingClientRect(); if (dir === "reset") return reset(true); zoomAt(r.width / 2, r.height / 2, s * (dir === "in" ? 1.4 : 1 / 1.4), true); },
+      focus: function (hs) {
+        var r = vp.getBoundingClientRect();
+        var cx = (hs.w ? hs.x + hs.w / 2 : hs.x) / 100 * iw, cy = (hs.h ? hs.y + hs.h / 2 : hs.y) / 100 * ih;
+        s = Math.max(s, base * 1.6);
+        tx = r.width / 2 - cx * s; ty = r.height / 2 - cy * s; apply(true);
+      }
+    };
   }
 
   function vSuspects() {
+
     return '<div class="cf-card"><h2>المشتبه فيهم</h2><p class="cf-muted" style="font-size:13px">اضغط على أي شخص لقراءة ملفه واستجوابه.</p><div class="cf-people">' +
       C.suspects.map(function (s) {
         var n = (S.asked[s.id] || []).length;
@@ -173,7 +349,7 @@
     var time = Math.round(Math.max(0, 250 * (1 - Math.max(0, mins - 5) / 25)));
     var spent = C.investigationPoints - S.points;
     var pts = Math.max(0, 150 - spent * 15);
-    return base + time + pts;
+    return Math.max(0, base + time + pts - (S.hints || 0) * hintCost());
   }
 
   function accuse() {
@@ -219,11 +395,14 @@
   // events
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button, a"); if (!t) return;
+    if (t.hasAttribute("data-close-card")) { closeCard(); return; }
+    var z = t.getAttribute("data-zoom"); if (z && viewer) { viewer.zoom(z); return; }
+    if (t.id === "svHint") { useHint(); return; }
     if (t.id === "cfStart") { S.started = true; tickStart = Date.now(); save(); render(); return; }
     var tab = t.getAttribute("data-tab");
     if (tab) { S.tab = tab; if (tab !== "suspects") S.suspect = null; save(); render(); window.scrollTo(0, 0); return; }
     var hs = t.getAttribute("data-hs");
-    if (hs) { var h = C.scene.hotspots.filter(function (x) { return x.id === hs; })[0]; if (S.examined.indexOf(hs) < 0) { S.examined.push(hs); unlock(h.clue); } save(); render(); return; }
+    if (hs) { if (!t.classList.contains("shp")) examineHotspot(hs); return; }
     var sp = t.getAttribute("data-suspect");
     if (sp) { S.suspect = sp; save(); render(); window.scrollTo(0, 0); return; }
     if (t.hasAttribute("data-back-suspects")) { S.suspect = null; render(); return; }
@@ -249,6 +428,7 @@
       return;
     }
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCard(); });
   document.addEventListener("input", function (e) { if (e.target.id === "cfNotes") { S.notes = e.target.value; save(); } });
   window.addEventListener("pagehide", function () { commitTime(); save(); });
   document.addEventListener("visibilitychange", function () { if (document.hidden) { commitTime(); save(); } else { tickStart = Date.now(); } });

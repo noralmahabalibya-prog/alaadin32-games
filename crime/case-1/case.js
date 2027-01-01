@@ -22,13 +22,19 @@ window.CRIME_CASE = {
   investigationPoints: 6,
   attempts: 3,
   scene: {
-    image: "img/scene.webp",
-    caption: "مكتب الحاج منصور كما وجده المحققون. اضغط على العلامات لتفحص المكان.",
+    image: "img/scene-wide.webp",
+    caption: "مكتب الحاج منصور كما وجده المحققون. اسحب لتتجول في المكان، وكبّر بإصبعين أو بالنقر مرتين، واضغط على الأشياء لتفحصها.",
+    hintCost: 20,
     hotspots: [
-      { id: "h-cups", label: "الأكواب على المكتب", x: 40, y: 66, clue: "cups" },
-      { id: "h-drawer", label: "درج المكتب", x: 66, y: 72, clue: "letter" },
-      { id: "h-window", label: "النافذة وباب الحديقة", x: 14, y: 40, clue: "window" },
-      { id: "h-chair", label: "الكرسي المقلوب", x: 80, y: 62, clue: "chair" }
+      { id: "h-cups", label: "الأكواب على المكتب", x: 63.5, y: 45, w: 8.5, h: 8, clue: "cups", closeup: "img/cups.webp" },
+      { id: "h-drawer", label: "درج المكتب المفتوح", x: 61.5, y: 54.5, w: 13.5, h: 11, clue: "letter", closeup: "img/drawer.webp" },
+      { id: "h-window", label: "النافذة وباب الحديقة", x: 0, y: 2, w: 33, h: 50, clue: "window", closeup: "img/door.webp" },
+      { id: "h-chair", label: "الكرسي المقلوب", x: 27, y: 60, w: 31, h: 31, clue: "chair", closeup: "img/chair.webp" },
+      { id: "h-phone", label: "الهاتف", x: 73.5, y: 44.5, w: 7.5, h: 9, closeup: "img/phone.webp", flavor: "هاتف المكتب في مكانه. سجل المكالمات والرسائل طُلب من شركة الاتصالات، ويمكنك الاطلاع عليه من تبويب الأدلة بنقاط التحقيق." },
+      { id: "h-shelf", label: "المكتبة", x: 36, y: 1, w: 27, h: 30, closeup: "img/shelf.webp", flavor: "رفوف مرتبة بعناية، وفيها فراغ مكان كتاب واحد. تذكرت ليلى أنها استعارته وأعادته تلك الليلة." },
+      { id: "h-clock", label: "ساعة الحائط", x: 82, y: 9, w: 8.5, h: 13, flavor: "ساعة حائط قديمة تعمل بشكل طبيعي. لا شيء غير مألوف فيها." },
+      { id: "h-painting", label: "اللوحة", x: 68.5, y: 11, w: 12, h: 20, flavor: "لوحة لسفينة شراعية معلقة على الجدار، مستقيمة ولا تخفي شيئاً خلفها." },
+      { id: "h-lamp", label: "مصباح المكتب", x: 44.5, y: 36, w: 8.5, h: 14, flavor: "مصباح المكتب الأخضر كان مضاءً حين وصل المحققون، وبقي كذلك طوال الليل." }
     ]
   },
   suspects: [
