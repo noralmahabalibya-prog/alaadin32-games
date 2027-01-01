@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>
+    (function () {
+      var p = location.pathname;
+      if (!/\/$/.test(p) && !/\/index\.html?$/i.test(p)) {
+        location.replace(p + "/" + location.search + location.hash);
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>خمّن اللاعب | ألعاب علاء الدين</title>
+  <meta name="description" content="خمّن اللاعب من ثلاثة تلميحات: لعبة كروية مجانية من علاء الدين عن نجوم ريال مدريد والليغا والنجوم العرب وأساطير كرة القدم." />
+  <link rel="canonical" href="https://alaadin32.com/guess/" />
+  <meta property="og:title" content="خمّن اللاعب | ألعاب علاء الدين" />
+  <meta property="og:description" content="ثلاثة تلميحات فقط! هل تعرف النجم من أول تلميحة؟ اختبر معلوماتك الكروية في 10 جولات." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alaadin32.com/guess/" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#07240f" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="google-adsense-account" content="ca-pub-4076141834850898" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4076141834850898"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../">
+      <span class="logo" aria-hidden="true">⚽</span>
+      <span class="name">ألعاب علاء الدين<span class="domain">alaadin32.com</span></span>
+    </a>
+    <nav class="social" aria-label="حسابات علاء الدين">
+      <a href="https://x.com/Alaadin32" target="_blank" rel="noopener" aria-label="علاء الدين على X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.7l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.2 2h6.9l4.7 6.2L18.9 2zm-1.2 18h1.7L6.9 3.9H5.1L17.7 20z"/></svg><span>X</span></a>
+      <a href="https://t.me/Alaadin32" target="_blank" rel="noopener" aria-label="قناة علاء الدين على تيليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg><span>تيليجرام</span></a>
+    </nav>
+  </header>
+  <nav class="wrap site-nav" aria-label="أقسام الموقع">
+    <a href="../">الرئيسية</a>
+    <a href="../tools.html">الأدوات والبوتات</a>
+    <a href="../about.html">من نحن</a>
+    <a href="../contact.html">تواصل معنا</a>
+  </nav>
+
+  <main class="wrap g-wrap">
+    <section class="g-title">
+      <h1>خمّن اللاعب <span aria-hidden="true">⚽</span></h1>
+      <p>كلما اكتشفته أسرع، زادت نقاطك</p>
+    </section>
+
+    <section id="startScreen" class="g-card start-card">
+      <div class="pitch-icon" aria-hidden="true"><div class="jersey">?</div></div>
+      <p class="intro">عشر جولات مع نجوم ريال مدريد والدوري الإسباني والنجوم العرب وأساطير كرة القدم. اقرأ التلميحات واختر اللاعب الصحيح من أربعة خيارات.</p>
+      <div class="rules">
+        <div><b>3</b><span>التلميحة الأولى</span></div>
+        <div><b>2</b><span>التلميحة الثانية</span></div>
+        <div><b>1</b><span>التلميحة الثالثة</span></div>
+      </div>
+      <p class="muted small">لديك محاولة واحدة في كل جولة، والإجابة الخاطئة لا تمنحك نقاطاً.</p>
+      <button type="button" id="startBtn" class="g-btn primary wide">ابدأ اللعب ⚽</button>
+      <p class="muted small">أفضل نتيجة: <strong class="best-value">0</strong> من 30</p>
+    </section>
+
+    <section id="gameScreen" hidden>
+      <div class="g-hud">
+        <div><span>الجولة</span><strong id="round">1 من 10</strong></div>
+        <div><span>النقاط</span><strong id="score">0</strong></div>
+        <div><span>أفضل نتيجة</span><strong class="best-value">0</strong></div>
+      </div>
+      <div class="progress" role="progressbar" aria-label="تقدم اللعبة" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progress"><div id="progressBar"></div></div>
+      <div class="g-card question-card" id="questionCard">
+        <div class="question-top">
+          <div class="mystery" id="mystery" aria-hidden="true">?</div>
+          <div>
+            <h2 id="questionTitle" tabindex="-1">من هو هذا اللاعب؟</h2>
+            <p id="worth" class="worth"></p>
+          </div>
+        </div>
+        <ol id="clues" class="clues" aria-live="polite"></ol>
+        <button type="button" id="revealBtn" class="g-btn secondary wide"></button>
+        <div id="choices" class="choices" role="group" aria-label="اختر اللاعب"></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+        <button type="button" id="nextBtn" class="g-btn primary wide" hidden>الجولة التالية ◀</button>
+      </div>
+    </section>
+
+    <section id="endScreen" class="g-card end-card" hidden>
+      <div id="endIcon" class="end-icon" aria-hidden="true">🏆</div>
+      <h2 id="endTitle" tabindex="-1">انتهت المباراة!</h2>
+      <div class="final-score"><strong id="finalScore">0</strong><span>من 30</span></div>
+      <p id="endMessage"></p>
+      <p id="newBest" class="new-best" hidden>🎉 رقم قياسي جديد!</p>
+      <div class="end-stats">
+        <div><strong id="correctCount">0</strong><span>إجابات صحيحة من 10</span></div>
+        <div><strong class="best-value">0</strong><span>أفضل نتيجة</span></div>
+      </div>
+      <ol id="history" class="history" aria-label="نتائج الجولات"></ol>
+      <div class="end-actions">
+        <button type="button" id="againBtn" class="g-btn primary">العب مرة أخرى 🔁</button>
+        <button type="button" id="shareBtn" class="g-btn secondary">شارك نتيجتك 📤</button>
+      </div>
+      <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
+      <textarea id="shareText" readonly hidden aria-label="نص النتيجة للنسخ"></textarea>
+      <a class="home-link" href="../">العودة إلى كل الألعاب</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="روابط الموقع">
+        <a href="../">الرئيسية</a>
+        <a href="../tools.html">الأدوات والبوتات</a>
+        <a href="../about.html">من نحن</a>
+        <a href="../privacy.html">سياسة الخصوصية</a>
+        <a href="../contact.html">تواصل معنا</a>
+      </nav>
+      <div class="social">
+        <a href="https://x.com/Alaadin32" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.7l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.2 2h6.9l4.7 6.2L18.9 2zm-1.2 18h1.7L6.9 3.9H5.1L17.7 20z"/></svg><span>@Alaadin32</span></a>
+        <a href="https://t.me/Alaadin32" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg><span>@Alaadin32</span></a>
+      </div>
+      <div>© 2026 ألعاب علاء الدين — <span dir="ltr">alaadin32.com</span> · صُنعت بواسطة علاء الدين</div>
+    </div>
+  </footer>
+  <script src="data.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>
