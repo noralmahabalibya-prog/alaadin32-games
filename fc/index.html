@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>
+    (function () {
+      var p = location.pathname;
+      if (!/\/$/.test(p) && !/\/index\.html?$/i.test(p)) {
+        location.replace(p + "/" + location.search + location.hash);
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>كورة 3D | ألعاب علاء الدين</title>
+  <meta name="description" content="كورة 3D: مباراة كرة قدم ثلاثية الأبعاد مجانية من علاء الدين، العب ضد الكمبيوتر 5 ضد 5 لمدة 3 دقائق من المتصفح على الجوال والكمبيوتر." />
+  <link rel="canonical" href="https://alaadin32.com/fc/" />
+  <meta property="og:title" content="كورة 3D | ألعاب علاء الدين" />
+  <meta property="og:description" content="مباراة 5 ضد 5 ثلاثية الأبعاد ضد الكمبيوتر، مرّر وسدّد وسجّل في 3 دقائق." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alaadin32.com/fc/" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#07240f" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="google-adsense-account" content="ca-pub-4076141834850898" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4076141834850898"
+       crossorigin="anonymous"></script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../">
+      <span class="logo" aria-hidden="true">⚽</span>
+      <span class="name">ألعاب علاء الدين<span class="domain">alaadin32.com</span></span>
+    </a>
+    <nav class="social" aria-label="حسابات علاء الدين">
+      <a href="https://x.com/Alaadin32" target="_blank" rel="noopener" aria-label="علاء الدين على X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.7l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.2 2h6.9l4.7 6.2L18.9 2zm-1.2 18h1.7L6.9 3.9H5.1L17.7 20z"/></svg><span>X</span></a>
+      <a href="https://t.me/Alaadin32" target="_blank" rel="noopener" aria-label="قناة علاء الدين على تيليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg><span>تيليجرام</span></a>
+    </nav>
+  </header>
+  <nav class="wrap site-nav" aria-label="أقسام الموقع">
+    <a href="../">الرئيسية</a>
+    <a href="../tools.html">الأدوات والبوتات</a>
+    <a href="../about.html">من نحن</a>
+    <a href="../contact.html">تواصل معنا</a>
+  </nav>
+
+  <main class="wrap fc-wrap">
+    <section class="fc-title">
+      <h1>كورة 3D <span aria-hidden="true">⚽</span></h1>
+      <p>مباراة 5 ضد 5 ضد الكمبيوتر · 3 دقائق</p>
+    </section>
+
+    <div id="stage" class="stage">
+      <canvas id="game" aria-label="ملعب كورة 3D"></canvas>
+
+      <div id="hud" class="hud" hidden>
+        <div class="scoreboard" dir="ltr">
+          <span class="sb-team" id="sbHome"><i class="kit kit-home"></i><b id="homeName">الأبيض</b></span>
+          <span class="sb-score"><b id="scoreHome">0</b><em>-</em><b id="scoreAway">0</b></span>
+          <span class="sb-team" id="sbAway"><b id="awayName">الداكن</b><i class="kit kit-away"></i></span>
+          <span class="sb-time" id="clock">03:00</span>
+        </div>
+        <button type="button" id="pauseBtn" class="icon-btn" aria-label="إيقاف مؤقت">❚❚</button>
+      </div>
+
+      <div id="banner" class="banner" hidden aria-live="assertive"></div>
+      <div id="powerWrap" class="power" hidden><div id="powerBar"></div></div>
+      <div id="rotateHint" class="rotate-hint">📱 أدر الجوال بالعرض لتجربة أفضل</div>
+
+      <div id="touch" class="touch" hidden>
+        <div id="joy" class="joy" aria-label="عصا التحكم"><div id="knob" class="knob"></div></div>
+        <div class="tbtns">
+          <button type="button" id="tSprint" class="tbtn sprint">سرعة</button>
+          <button type="button" id="tPass" class="tbtn pass">تمرير</button>
+          <button type="button" id="tShoot" class="tbtn shoot">تسديد</button>
+        </div>
+      </div>
+
+      <div id="startScreen" class="overlay">
+        <div class="panel">
+          <h2>كورة 3D</h2>
+          <p class="lead">اختر فريقك والعب مباراة 5 ضد 5 ضد الكمبيوتر في 3 دقائق.</p>
+          <div class="teams" role="radiogroup" aria-label="اختر فريقك">
+            <button type="button" class="team sel" data-team="0" role="radio" aria-checked="true"><i class="kit kit-home big"></i><span>الأبيض</span></button>
+            <span class="vs">ضد</span>
+            <button type="button" class="team" data-team="1" role="radio" aria-checked="false"><i class="kit kit-away big"></i><span>الداكن</span></button>
+          </div>
+          <p class="muted small">اضغط على الفريق الآخر لتلعب به.</p>
+          <button type="button" id="startBtn" class="g-btn primary wide">ابدأ المباراة ⚽</button>
+          <div class="help">
+            <p><b>الكمبيوتر:</b> WASD أو الأسهم للحركة · مسافة للتسديد (اضغط مطولاً للقوة) · X أو E للتمرير · Shift للسرعة</p>
+            <p><b>الجوال:</b> عصا التحكم يسار، وأزرار التمرير والتسديد والسرعة يمين.</p>
+          </div>
+          <p id="loadErr" class="err" hidden>تعذّر تشغيل العرض ثلاثي الأبعاد. جرّب متصفحاً أحدث.</p>
+        </div>
+      </div>
+
+      <div id="pauseScreen" class="overlay" hidden>
+        <div class="panel">
+          <h2>إيقاف مؤقت</h2>
+          <button type="button" id="resumeBtn" class="g-btn primary wide">متابعة اللعب ▶</button>
+          <button type="button" id="restartBtn" class="g-btn secondary wide">مباراة جديدة 🔁</button>
+        </div>
+      </div>
+
+      <div id="endScreen" class="overlay" hidden>
+        <div class="panel">
+          <div class="end-icon" id="endIcon" aria-hidden="true">🏁</div>
+          <h2 id="endTitle">صافرة النهاية</h2>
+          <div class="final" dir="ltr"><span id="endHomeName">الأبيض</span> <b id="endHome">0</b> - <b id="endAway">0</b> <span id="endAwayName">الداكن</span></div>
+          <p id="endMessage"></p>
+          <button type="button" id="againBtn" class="g-btn primary wide">العب مرة أخرى 🔁</button>
+          <a class="home-link" href="../">العودة إلى كل الألعاب</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="fc-info">
+      <h2>طريقة اللعب</h2>
+      <p>تتحكم تلقائياً باللاعب الأقرب للكرة من فريقك. راوغ ومرّر لزملائك وسدّد نحو المرمى، وكلما ضغطت زر التسديد أطول كانت التسديدة أقوى. إذا خرجت الكرة من الملعب تُعاد برمية تماس أو ركلة مرمى.</p>
+      <p class="muted small">لعبة أصلية من صنع علاء الدين. أسماء الفرق وألوانها عامة ولا تمثل أي نادٍ رسمي.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="روابط الموقع">
+        <a href="../">الرئيسية</a>
+        <a href="../tools.html">الأدوات والبوتات</a>
+        <a href="../about.html">من نحن</a>
+        <a href="../privacy.html">سياسة الخصوصية</a>
+        <a href="../contact.html">تواصل معنا</a>
+      </nav>
+      <div class="social">
+        <a href="https://x.com/Alaadin32" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.7l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.2 2h6.9l4.7 6.2L18.9 2zm-1.2 18h1.7L6.9 3.9H5.1L17.7 20z"/></svg><span>@Alaadin32</span></a>
+        <a href="https://t.me/Alaadin32" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg><span>@Alaadin32</span></a>
+      </div>
+      <div>© 2026 ألعاب علاء الدين — <span dir="ltr">alaadin32.com</span> · صُنعت بواسطة علاء الدين</div>
+    </div>
+  </footer>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
